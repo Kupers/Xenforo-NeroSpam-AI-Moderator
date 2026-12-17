@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<options>
+  <option option_id="nerospam_enabled" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="neroSpam" display_order="10"/>
+  </option>
+  <option option_id="nerospam_moderation_mode" edit_format="select" data_type="string" advanced="0">
+    <default_value>post</default_value>
+    <edit_format_params>post={{ phrase('nerospam_mode_post') }}
+pre={{ phrase('nerospam_mode_pre') }}</edit_format_params>
+    <relation group_id="neroSpam" display_order="20"/>
+  </option>
+  <option option_id="nerospam_min_length" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>5</default_value>
+    <edit_format_params>min=0
+step=1</edit_format_params>
+    <relation group_id="neroSpam" display_order="25"/>
+  </option>
+  <option option_id="nerospam_skip_moderators" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="neroSpam" display_order="30"/>
+  </option>
+  <option option_id="nerospam_flag_urls" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="neroSpam" display_order="40"/>
+  </option>
+  <option option_id="nerospam_blacklist" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <edit_format_params>rows=5</edit_format_params>
+    <relation group_id="neroSpam" display_order="50"/>
+  </option>
+  <option option_id="nerospam_logging" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="neroSpam" display_order="60"/>
+  </option>
+  <option option_id="nerospam_llm_backend" edit_format="select" data_type="string" advanced="0">
+    <default_value>ollama</default_value>
+    <edit_format_params>ollama={{ phrase('nerospam_backend_ollama') }}
+openai={{ phrase('nerospam_backend_openai') }}
+yandexgpt={{ phrase('nerospam_backend_yandexgpt') }}</edit_format_params>
+    <relation group_id="neroSpam" display_order="100"/>
+  </option>
+  <option option_id="nerospam_ollama_url" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>http://localhost:11434</default_value>
+    <relation group_id="neroSpam" display_order="110"/>
+  </option>
+  <option option_id="nerospam_ollama_model" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>qwen2.5:3b</default_value>
+    <relation group_id="neroSpam" display_order="120"/>
+  </option>
+  <option option_id="nerospam_openai_url" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>https://api.openai.com/v1</default_value>
+    <relation group_id="neroSpam" display_order="130"/>
+  </option>
+  <option option_id="nerospam_openai_key" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="neroSpam" display_order="140"/>
+  </option>
+  <option option_id="nerospam_openai_model" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>gpt-4o-mini</default_value>
+    <relation group_id="neroSpam" display_order="150"/>
+  </option>
+  <option option_id="nerospam_yandex_key" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="neroSpam" display_order="160"/>
+  </option>
+  <option option_id="nerospam_yandex_folder" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="neroSpam" display_order="170"/>
+  </option>
+  <option option_id="nerospam_yandex_model" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>yandexgpt/latest</default_value>
+    <relation group_id="neroSpam" display_order="180"/>
+  </option>
+  <option option_id="nerospam_timeout" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>60</default_value>
+    <edit_format_params>min=5
+step=5</edit_format_params>
+    <relation group_id="neroSpam" display_order="190"/>
+  </option>
+  <option option_id="nerospam_spam_threshold" edit_format="spinbox" data_type="unsigned_numeric" advanced="0">
+    <default_value>0.85</default_value>
+    <edit_format_params>max=1
+min=0
+step=0.05</edit_format_params>
+    <relation group_id="neroSpam" display_order="200"/>
+  </option>
+  <option option_id="nerospam_action_spam" edit_format="select" data_type="string" advanced="0">
+    <default_value>moderate</default_value>
+    <edit_format_params>none={{ phrase('nerospam_action_none') }}
+log={{ phrase('nerospam_action_log') }}
+moderate={{ phrase('nerospam_action_moderate') }}
+delete={{ phrase('nerospam_action_delete') }}</edit_format_params>
+    <relation group_id="neroSpam" display_order="210"/>
+  </option>
+  <option option_id="nerospam_action_ad" edit_format="select" data_type="string" advanced="0">
+    <default_value>moderate</default_value>
+    <edit_format_params>none={{ phrase('nerospam_action_none') }}
+log={{ phrase('nerospam_action_log') }}
+moderate={{ phrase('nerospam_action_moderate') }}
+delete={{ phrase('nerospam_action_delete') }}</edit_format_params>
+    <relation group_id="neroSpam" display_order="220"/>
+  </option>
+  <option option_id="nerospam_action_insult" edit_format="select" data_type="string" advanced="0">
+    <default_value>moderate</default_value>
+    <edit_format_params>none={{ phrase('nerospam_action_none') }}
+log={{ phrase('nerospam_action_log') }}
+moderate={{ phrase('nerospam_action_moderate') }}
+delete={{ phrase('nerospam_action_delete') }}</edit_format_params>
+    <relation group_id="neroSpam" display_order="230"/>
+  </option>
+  <option option_id="nerospam_action_malicious" edit_format="select" data_type="string" advanced="0">
+    <default_value>delete</default_value>
+    <edit_format_params>none={{ phrase('nerospam_action_none') }}
+log={{ phrase('nerospam_action_log') }}
+moderate={{ phrase('nerospam_action_moderate') }}
+delete={{ phrase('nerospam_action_delete') }}</edit_format_params>
+    <relation group_id="neroSpam" display_order="240"/>
+  </option>
+  <option option_id="nerospam_action_hate" edit_format="select" data_type="string" advanced="0">
+    <default_value>moderate</default_value>
+    <edit_format_params>none={{ phrase('nerospam_action_none') }}
+log={{ phrase('nerospam_action_log') }}
+moderate={{ phrase('nerospam_action_moderate') }}
+delete={{ phrase('nerospam_action_delete') }}</edit_format_params>
+    <relation group_id="neroSpam" display_order="250"/>
+  </option>
+  <option option_id="nerospam_user_action_spam" edit_format="select" data_type="string" advanced="0">
+    <default_value>none</default_value>
+    <edit_format_params>none={{ phrase('nerospam_user_action_none') }}
+ban_permanent={{ phrase('nerospam_user_action_ban_permanent') }}
+ban_temp={{ phrase('nerospam_user_action_ban_temp') }}</edit_format_params>
+    <relation group_id="neroSpam" display_order="260"/>
+  </option>
+  <option option_id="nerospam_user_action_ad" edit_format="select" data_type="string" advanced="0">
+    <default_value>none</default_value>
+    <edit_format_params>none={{ phrase('nerospam_user_action_none') }}
+ban_permanent={{ phrase('nerospam_user_action_ban_permanent') }}
+ban_temp={{ phrase('nerospam_user_action_ban_temp') }}</edit_format_params>
+    <relation group_id="neroSpam" display_order="262"/>
+  </option>
+  <option option_id="nerospam_user_action_insult" edit_format="select" data_type="string" advanced="0">
+    <default_value>none</default_value>
+    <edit_format_params>none={{ phrase('nerospam_user_action_none') }}
+ban_permanent={{ phrase('nerospam_user_action_ban_permanent') }}
+ban_temp={{ phrase('nerospam_user_action_ban_temp') }}</edit_format_params>
+    <relation group_id="neroSpam" display_order="264"/>
+  </option>
+  <option option_id="nerospam_user_action_malicious" edit_format="select" data_type="string" advanced="0">
+    <default_value>none</default_value>
+    <edit_format_params>none={{ phrase('nerospam_user_action_none') }}
+ban_permanent={{ phrase('nerospam_user_action_ban_permanent') }}
+ban_temp={{ phrase('nerospam_user_action_ban_temp') }}</edit_format_params>
+    <relation group_id="neroSpam" display_order="266"/>
+  </option>
+  <option option_id="nerospam_user_action_hate" edit_format="select" data_type="string" advanced="0">
+    <default_value>none</default_value>
+    <edit_format_params>none={{ phrase('nerospam_user_action_none') }}
+ban_permanent={{ phrase('nerospam_user_action_ban_permanent') }}
+ban_temp={{ phrase('nerospam_user_action_ban_temp') }}</edit_format_params>
+    <relation group_id="neroSpam" display_order="268"/>
+  </option>
+  <option option_id="nerospam_ban_days" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>7</default_value>
+    <edit_format_params>min=0
+step=1</edit_format_params>
+    <relation group_id="neroSpam" display_order="270"/>
+  </option>
+  <option option_id="nerospam_ban_delete_content" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="neroSpam" display_order="272"/>
+  </option>
+  <option option_id="nerospam_group_excluded" edit_format="callback" data_type="array" advanced="0">
+    <default_value>[]</default_value>
+    <edit_format_params>\XF\Option\UserGroup::renderSelectMultiple</edit_format_params>
+    <sub_options>*</sub_options>
+    <relation group_id="neroSpam" display_order="300"/>
+  </option>
+  <option option_id="nerospam_group_actions" edit_format="template" data_type="array" advanced="0">
+    <default_value>[]</default_value>
+    <edit_format_params>nerospam_group_actions_option</edit_format_params>
+    <sub_options>*</sub_options>
+    <relation group_id="neroSpam" display_order="310"/>
+  </option>
+  <option option_id="nerospam_bot_user_id" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="neroSpam" display_order="400"/>
+  </option>
+  <option option_id="nerospam_sfs_submit" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="neroSpam" display_order="410"/>
+  </option>
+  <option option_id="nerospam_sfs_api_key" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="neroSpam" display_order="420"/>
+  </option>
+  <option option_id="nerospam_ai_respond_default" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="neroSpam" display_order="500"/>
+  </option>
+  <option option_id="nerospam_ai_respond_show_options" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="neroSpam" display_order="505"/>
+  </option>
+  <option option_id="nerospam_ai_respond_default_context" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <edit_format_params>rows=4</edit_format_params>
+    <relation group_id="neroSpam" display_order="510"/>
+  </option>
+  <option option_id="nerospam_ai_respond_default_trigger" edit_format="select" data_type="string" advanced="0">
+    <default_value>all_posts</default_value>
+    <edit_format_params>all_posts={{ phrase('nerospam_trigger_all') }}
+quotes_only={{ phrase('nerospam_trigger_quotes') }}
+first_reply={{ phrase('nerospam_trigger_first') }}</edit_format_params>
+    <relation group_id="neroSpam" display_order="520"/>
+  </option>
+  <option option_id="nerospam_ai_respond_default_max" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>10</default_value>
+    <relation group_id="neroSpam" display_order="530"/>
+  </option>
+  <option option_id="nerospam_ai_respond_default_cooldown" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>60</default_value>
+    <relation group_id="neroSpam" display_order="540"/>
+  </option>
+</options>

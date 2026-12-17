@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<code_event_listeners>
+  <listener event_id="app_setup" execute_order="10" callback_class="Kuper\NeroSpam\Listener" callback_method="appSetup" active="1" description="Register NeroSpam LLM container"/>
+  <listener event_id="spam_user_providers" execute_order="10" callback_class="Kuper\NeroSpam\Listener" callback_method="spamUserProviders" active="1" description="Add NeroSpam AI to user spam providers"/>
+  <listener event_id="spam_content_providers" execute_order="10" callback_class="Kuper\NeroSpam\Listener" callback_method="spamContentProviders" active="1" description="Add NeroSpam AI to content spam providers"/>
+  <listener event_id="spam_user_submitter" execute_order="10" callback_class="Kuper\NeroSpam\Listener" callback_method="spamUserSubmitter" active="1" description="Add NeroSpam SFS submitter to user submitter"/>
+  <listener event_id="entity_structure" execute_order="10" callback_class="Kuper\NeroSpam\Listener" callback_method="entityStructureThread" active="1" hint="XF\Entity\Thread" description="Add nerospam_enabled column to Thread"/>
+  <listener event_id="entity_post_save" execute_order="10" callback_class="Kuper\NeroSpam\Listener" callback_method="postPostSave" active="1" hint="XF\Entity\Post" description="Trigger AI auto-response"/>
+  <listener event_id="entity_post_pre_save" execute_order="20" callback_class="Kuper\NeroSpam\Listener" callback_method="postPreSave" active="1" hint="XF\Entity\Post" description="AI pre-moderation for posts bypassing the stock content spam check"/>
+  <listener event_id="entity_post_save" execute_order="20" callback_class="Kuper\NeroSpam\Listener" callback_method="postPostModeration" active="1" hint="XF\Entity\Post" description="AI post-moderation for posts bypassing the stock content spam check"/>
+</code_event_listeners>

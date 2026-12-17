@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template_modifications>
+  <modification type="public" template="forum_post_thread" modification_key="nerospam_thread_form" execution_order="10" enabled="1" action="str_replace" description="NeroSpam: add fields on full thread creation form">
+    <find><![CDATA[<xf:macro id="helper_thread_options::thread_status" arg-thread="{$thread}" />]]></find>
+    <replace><![CDATA[<xf:if is="{{ $xf.visitor.hasNodePermission($forum.node_id, 'nerospamManage') }}">
+				<xf:formrow label="{{ phrase('nerospam_check_enabled') }}" hint="{{ phrase('nerospam_check_enabled_hint') }}">
+					<xf:checkbox>
+						<xf:option name="nerospam_enabled" selected="{{ !$thread.nerospam_enabled ? false : true }}">{{ phrase('nerospam_check_enabled_label') }}</xf:option>
+					</xf:checkbox>
+				</xf:formrow>
+				<xf:formrow label="{{ phrase('nerospam_ai_respond') }}" hint="{{ phrase('nerospam_ai_respond_hint') }}">
+					<xf:checkbox name="nerospam_ai_respond">
+						<xf:option label="{{ phrase('nerospam_ai_respond_label') }}" selected="false" />
+					</xf:checkbox>
+				</xf:formrow>
+				<xf:if is="{{ $xf.options.nerospam_ai_respond_show_options }}">
+					<xf:textarea name="nerospam_ai_context" rows="3" label="{{ phrase('nerospam_ai_context') }}" />
+					<xf:select name="nerospam_ai_trigger" label="{{ phrase('nerospam_ai_trigger') }}">
+						<xf:option value="all_posts">{{ phrase('nerospam_ai_trigger_all') }}</xf:option>
+						<xf:option value="quotes_only">{{ phrase('nerospam_ai_trigger_quotes') }}</xf:option>
+						<xf:option value="first_reply">{{ phrase('nerospam_ai_trigger_first') }}</xf:option>
+					</xf:select>
+					<xf:numberbox name="nerospam_ai_max_replies" min="0" label="{{ phrase('nerospam_ai_max_replies') }}"
+						value="{{ $xf.options.nerospam_ai_respond_default_max }}" />
+					<xf:numberbox name="nerospam_ai_cooldown" min="0" label="{{ phrase('nerospam_ai_cooldown') }}"
+						value="{{ $xf.options.nerospam_ai_respond_default_cooldown }}" />
+				</xf:if>
+			</xf:if>
+			<xf:macro id="helper_thread_options::thread_status" arg-thread="{$thread}" />]]></replace>
+  </modification>
+  <modification type="public" template="forum_post_quick_thread" modification_key="nerospam_quick_thread_form" execution_order="10" enabled="1" action="str_replace" description="NeroSpam: add fields on quick thread creation form">
+    <find><![CDATA[<xf:macro id="helper_thread_options::watch_input"
+				arg-thread="{$thread}"
+				arg-rowType="fullWidth noGutter noLabel"
+				arg-visible="{{ false }}" />]]></find>
+    <replace><![CDATA[<xf:if is="{{ $xf.visitor.hasNodePermission($forum.node_id, 'nerospamManage') }}">
+				<xf:formrow label="{{ phrase('nerospam_check_enabled') }}" rowtype="fullWidth noGutter">
+					<xf:checkbox>
+						<xf:option name="nerospam_enabled" selected="{{ !$thread.nerospam_enabled ? false : true }}">{{ phrase('nerospam_check_enabled_label') }}</xf:option>
+					</xf:checkbox>
+				</xf:formrow>
+				<xf:formrow label="{{ phrase('nerospam_ai_respond') }}" rowtype="fullWidth noGutter">
+					<xf:checkbox name="nerospam_ai_respond">
+						<xf:option label="{{ phrase('nerospam_ai_respond_label') }}" selected="false" />
+					</xf:checkbox>
+				</xf:formrow>
+			</xf:if>
+
+			<xf:macro id="helper_thread_options::watch_input"
+				arg-thread="{$thread}"
+				arg-rowType="fullWidth noGutter noLabel"
+				arg-visible="{{ false }}" />]]></replace>
+  </modification>
+  <modification type="public" template="thread_edit" modification_key="nerospam_thread_edit_form" execution_order="10" enabled="1" action="str_replace" description="NeroSpam: add fields on thread edit form">
+    <find><![CDATA[<xf:macro id="helper_thread_options::thread_status" arg-thread="{$thread}" />]]></find>
+    <replace><![CDATA[<xf:if is="{{ $xf.visitor.hasNodePermission($forum.node_id, 'nerospamManage') }}">
+				<xf:formrow label="{{ phrase('nerospam_check_enabled') }}" hint="{{ phrase('nerospam_check_enabled_hint') }}">
+					<xf:checkbox>
+						<xf:option name="nerospam_enabled" selected="{{ !$thread.nerospam_enabled ? false : true }}">{{ phrase('nerospam_check_enabled_label') }}</xf:option>
+					</xf:checkbox>
+				</xf:formrow>
+				<xf:formrow label="{{ phrase('nerospam_ai_respond') }}" hint="{{ phrase('nerospam_ai_respond_hint') }}">
+					<xf:checkbox name="nerospam_ai_respond">
+						<xf:option label="{{ phrase('nerospam_ai_respond_label') }}"
+							selected="{{ $thread.nerospam_ai_config and $thread.nerospam_ai_config.ai_respond_enabled }}" />
+					</xf:checkbox>
+				</xf:formrow>
+				<xf:if is="{{ $xf.options.nerospam_ai_respond_show_options and $thread.nerospam_ai_config and $thread.nerospam_ai_config.ai_respond_enabled }}">
+					<xf:textarea name="nerospam_ai_context" rows="3" label="{{ phrase('nerospam_ai_context') }}"
+						value="{{ $thread.nerospam_ai_config.ai_respond_context }}" />
+					<xf:select name="nerospam_ai_trigger" label="{{ phrase('nerospam_ai_trigger') }}"
+						value="{{ $thread.nerospam_ai_config.ai_respond_trigger }}">
+						<xf:option value="all_posts">{{ phrase('nerospam_ai_trigger_all') }}</xf:option>
+						<xf:option value="quotes_only">{{ phrase('nerospam_ai_trigger_quotes') }}</xf:option>
+						<xf:option value="first_reply">{{ phrase('nerospam_ai_trigger_first') }}</xf:option>
+					</xf:select>
+					<xf:numberbox name="nerospam_ai_max_replies" min="0" label="{{ phrase('nerospam_ai_max_replies') }}"
+						value="{{ $thread.nerospam_ai_config.ai_respond_max_replies }}" />
+					<xf:numberbox name="nerospam_ai_cooldown" min="0" label="{{ phrase('nerospam_ai_cooldown') }}"
+						value="{{ $thread.nerospam_ai_config.ai_respond_cooldown }}" />
+				</xf:if>
+			</xf:if>
+			<xf:macro id="helper_thread_options::thread_status" arg-thread="{$thread}" />]]></replace>
+  </modification>
+  <modification type="admin" template="option_list" modification_key="nerospam_options_tools" execution_order="10" enabled="1" action="str_replace" description="NeroSpam: inject LLM connection test tools on the NeroSpam options page">
+    <find><![CDATA[<xf:macro id="option_macros::option_form_block"
+	arg-group="{$group}"
+	arg-options="{$group.Options}"
+	arg-forceShowAdvanced="{{ false }}" />]]></find>
+    <replace><![CDATA[<xf:macro id="option_macros::option_form_block"
+		arg-group="{$group}"
+		arg-options="{$group.Options}"
+		arg-forceShowAdvanced="{{ false }}" />
+
+<xf:if is="$group.group_id == 'neroSpam'">
+	<xf:include template="nerospam_test_connection" />
+</xf:if>]]></replace>
+  </modification>
+</template_modifications>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<routes>
+  <route route_type="admin" route_prefix="nerospam" controller="Kuper\NeroSpam:NeroSpam" context="neroSpam"/>
+  <route route_type="admin" route_prefix="nerospam" sub_name="logs" format="logs" controller="Kuper\NeroSpam:NeroSpam" context="neroSpamLogs" action_prefix="logs"/>
+  <route route_type="admin" route_prefix="nerospam" sub_name="test" format="test" controller="Kuper\NeroSpam:NeroSpam" context="neroSpamTest" action_prefix="test"/>
+</routes>

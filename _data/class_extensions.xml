@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class_extensions>
+  <extension from_class="XF\Pub\Controller\Forum" to_class="Kuper\NeroSpam\XF\Controller\Forum" execute_order="10" active="1"/>
+  <extension from_class="XF\Pub\Controller\Thread" to_class="Kuper\NeroSpam\XF\Controller\Thread" execute_order="10" active="1"/>
+  <extension from_class="XF\Spam\Checker\StopForumSpam" to_class="Kuper\NeroSpam\XF\Spam\Checker\StopForumSpam" execute_order="10" active="1"/>
+  <extension from_class="XF\Spam\Cleaner" to_class="Kuper\NeroSpam\XF\Spam\Cleaner\NeroSpamCleaner" execute_order="10" active="1"/>
+</class_extensions>

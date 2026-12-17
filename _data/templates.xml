@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+  <template type="admin" title="nerospam_index" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:title>{{ phrase('nerospam_title') }}</xf:title>
+
+<div class="block">
+	<div class="block-container">
+		<div class="block-body">
+			<div class="block-row">
+				<dl class="pairs pairs--justified">
+					<dt>{{ phrase('nerospam_stats_total') }}</dt>
+					<dd>{$stats.total}</dd>
+				</dl>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="block">
+	<div class="block-container">
+		<div class="block-header">{{ phrase('nerospam_stats_by_action') }}</div>
+		<div class="block-body">
+			<xf:if is="{$stats.by_action}">
+				<xf:foreach loop="{$stats.by_action}" key="{$action}" value="{$count}">
+					<div class="block-row">
+						<dl class="pairs pairs--justified">
+							<dt>{{ $action }}</dt>
+							<dd>{{ $count }}</dd>
+						</dl>
+					</div>
+				</xf:foreach>
+			<xf:else />
+				<div class="block-row">{{ phrase('nerospam_log_empty') }}</div>
+			</xf:if>
+		</div>
+	</div>
+</div>
+
+<div class="block">
+	<div class="block-container">
+		<div class="block-header">{{ phrase('nerospam_stats_by_category') }}</div>
+		<div class="block-body">
+			<xf:if is="{$by_category_rows}">
+				<xf:foreach loop="{$by_category_rows}" value="{$row}">
+					<div class="block-row">
+						<dl class="pairs pairs--justified">
+							<dt>{{ $row.label }}</dt>
+							<dd>{{ $row.count }}</dd>
+						</dl>
+					</div>
+				</xf:foreach>
+			<xf:else />
+				<div class="block-row">{{ phrase('nerospam_log_empty') }}</div>
+			</xf:if>
+		</div>
+	</div>
+</div>]]></template>
+  <template type="admin" title="nerospam_logs" version_id="1000098" version_string="1.0.27"><![CDATA[<xf:title>{{ phrase('nerospam_nav_logs') }}</xf:title>
+
+<xf:form action="{{ link('nerospam/logs/clear') }}" class="block" ajax="true">
+	<xf:button type="submit" icon="delete" overlay="true">{{ phrase('nerospam_log_clear') }}</xf:button>
+</xf:form>
+
+<div class="block">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:if is="{$logs}">
+				<xf:foreach loop="{$logs}" value="{$log}">
+					<div class="block-row block-row--separated">
+						<dl class="pairs pairs--justified">
+							<dt>{{ phrase('nerospam_log_date') }}</dt>
+							<dd><xf:date time="{$log.log_date}" /></dd>
+						</dl>
+						<dl class="pairs pairs--justified">
+							<dt>{{ phrase('nerospam_log_user') }}</dt>
+							<dd>
+								<xf:if is="$log.User">
+									<a href="{{ link('users/edit', $log.User) }}">{$log.User.username}</a>
+								<xf:elseif is="$log.username" />
+									{$log.username}<xf:if is="$log.user_id == 0"> ({{ phrase('nerospam_user_guest') }})</xf:if>
+								<xf:elseif is="$log.user_id == 0" />
+									{{ phrase('nerospam_user_guest') }}
+								<xf:else />
+									{{ phrase('nerospam_user_deleted_id', {'id': $log.user_id}) }}
+								</xf:if>
+							</dd>
+						</dl>
+						<dl class="pairs pairs--justified">
+							<dt>{{ phrase('nerospam_log_ip') }}</dt>
+							<dd>{{ $log.ip|ip }}</dd>
+						</dl>
+						<dl class="pairs pairs--justified">
+							<dt>{{ phrase('nerospam_log_content') }}</dt>
+							<dd>
+								<xf:if is="$log.content_type == 'user'">
+									{{ phrase('nerospam_content_user_check') }}<xf:if is="$log.username"> — {$log.username}<xf:elseif is="$log.User" /> — {$log.User.username}</xf:if>
+								<xf:elseif is="$log.content_excerpt" />
+									{$log.content_excerpt}
+								<xf:else />
+									<span class="muted">{{ phrase('nerospam_content_legacy_no_text') }}</span>
+								</xf:if>
+								<div class="muted" style="font-size: 85%; margin-top: 4px;">
+									<xf:if is="$log.content_type == 'user' AND $log.content_id">
+										<a href="{{ link('users/edit', {'user_id': $log.content_id}) }}">{{ phrase('nerospam_content_user') }} #{$log.content_id}</a>
+									<xf:elseif is="$log.content_url" />
+										<a href="{$log.content_url}" target="_blank" rel="noopener">{{ phrase('nerospam_log_open') }}</a>
+									<xf:elseif is="$log.content_type == 'post' AND $log.content_id" />
+										<a href="{{ base_url('', 'full') }}index.php?posts/{$log.content_id}/" target="_blank" rel="noopener">{{ phrase('nerospam_content_post') }} #{$log.content_id}</a>
+									<xf:elseif is="$log.content_type == 'thread' AND $log.content_id" />
+										<a href="{{ base_url('', 'full') }}index.php?threads/{$log.content_id}/" target="_blank" rel="noopener">{{ phrase('nerospam_content_thread') }} #{$log.content_id}</a>
+									<xf:elseif is="$log.content_type == 'profile_post' AND $log.content_id" />
+										<a href="{{ base_url('', 'full') }}index.php?profile-posts/{$log.content_id}/" target="_blank" rel="noopener">{{ phrase('nerospam_content_profile_post') }} #{$log.content_id}</a>
+									<xf:elseif is="$log.content_type == 'profile_post_comment' AND $log.content_id" />
+										<a href="{{ base_url('', 'full') }}index.php?profile-posts/comments/{$log.content_id}/" target="_blank" rel="noopener">{{ phrase('nerospam_content_profile_post_comment') }} #{$log.content_id}</a>
+									<xf:elseif is="$log.content_type == 'conversation_message'" />
+										{{ phrase('nerospam_content_conversation') }}<xf:if is="$log.content_id"> #{$log.content_id}</xf:if>
+									<xf:elseif is="$log.content_type == 'contact'" />
+										{{ phrase('nerospam_content_contact') }}
+									</xf:if>
+								</div>
+							</dd>
+						</dl>
+						<dl class="pairs pairs--justified">
+							<dt>{{ phrase('nerospam_log_action') }}</dt>
+						<dd>{$log.action_label}</dd>
+					</dl>
+					<dl class="pairs pairs--justified">
+						<dt>{{ phrase('nerospam_log_category') }}</dt>
+						<dd>{$log.category_label}</dd>
+					</dl>
+						<dl class="pairs pairs--justified">
+							<dt>{{ phrase('nerospam_log_score') }}</dt>
+							<dd>{$log.score}</dd>
+						</dl>
+						<dl class="pairs pairs--justified">
+							<dt>{{ phrase('nerospam_log_reason') }}</dt>
+							<dd>{$log.reason}</dd>
+						</dl>
+					</div>
+				</xf:foreach>
+			<xf:else />
+				<div class="block-row">{{ phrase('nerospam_log_empty') }}</div>
+			</xf:if>
+		</div>
+	</div>
+</div>
+
+<xf:pagenav page="{$page}" perpage="30" total="{$total}" link="nerospam/logs" />]]></template>
+  <template type="admin" title="nerospam_test" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:title>{{ phrase('nerospam_test_title') }}</xf:title>
+
+<xf:form action="{{ link('nerospam/test/check') }}" method="post" class="block">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:textarea name="message" rows="6" label="{{ phrase('nerospam_test_message') }}" />
+		</div>
+		<div class="block-footer">
+			<xf:button type="submit" icon="check">{{ phrase('nerospam_test_submit') }}</xf:button>
+		</div>
+	</div>
+</xf:form>
+
+<xf:if is="{$result}">
+	<div class="block" style="margin-top: 10px;">
+		<div class="block-container">
+			<div class="block-header">{{ phrase('nerospam_result_spam') }}</div>
+			<div class="block-body">
+				<dl class="pairs pairs--justified">
+					<dt>{{ phrase('nerospam_result_spam') }}</dt>
+					<dd>{{ $result.spam ? phrase('nerospam_result_yes') : phrase('nerospam_result_no') }}</dd>
+				</dl>
+				<dl class="pairs pairs--justified">
+					<dt>{{ phrase('nerospam_log_score') }}</dt>
+					<dd>{$result.score}</dd>
+				</dl>
+<dl class="pairs pairs--justified">
+				<dt>{{ phrase('nerospam_log_category') }}</dt>
+				<dd>{$result.category_label}</dd>
+			</dl>
+				<dl class="pairs pairs--justified">
+					<dt>{{ phrase('nerospam_log_reason') }}</dt>
+					<dd>{$result.reason}</dd>
+				</dl>
+			</div>
+		</div>
+	</div>
+</xf:if>]]></template>
+  <template type="admin" title="nerospam_group_actions_option" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:formrow rowtype="inputLabelPair"
+	label="{$option.title}"
+	hint="{$hintHtml}"
+	explain="{$explainHtml}"
+	html="{$listedHtml}"
+	rowclass="{$rowClass}">
+
+	<div class="formRow">
+		<xf:if is="{$userGroups}">
+			<xf:foreach loop="{$userGroups}" key="{$groupId}" value="{$groupTitle}">
+				<dl class="pairs pairs--justified">
+					<dt>{$groupTitle}</dt>
+					<dd>
+						<xf:select name="{$inputName}[{$groupId}]" value="{$option.option_value.{$groupId}}">
+							<xf:option value="">{{ phrase('nerospam_action_default') }}</xf:option>
+							<xf:option value="none">{{ phrase('nerospam_action_none') }}</xf:option>
+							<xf:option value="log">{{ phrase('nerospam_action_log') }}</xf:option>
+							<xf:option value="moderate">{{ phrase('nerospam_action_moderate') }}</xf:option>
+							<xf:option value="delete">{{ phrase('nerospam_action_delete') }}</xf:option>
+						</xf:select>
+					</dd>
+				</dl>
+			</xf:foreach>
+		<xf:else />
+			{{ phrase('nerospam_no_user_groups') }}
+		</xf:if>
+	</div>
+</xf:formrow>]]></template>
+  <template type="admin" title="nerospam_test_connection" version_id="1000085" version_string="1.0.14"><![CDATA[<div id="nerospamLlmTools"
+	data-test-url="{{ link('nerospam/test-connection') }}"
+	data-check="{{ phrase('nerospam_check_connection') }}"
+	data-pending="{{ phrase('nerospam_checking') }}"
+	data-ok="{{ phrase('nerospam_connection_ok') }}"
+	data-models-loaded="{{ phrase('nerospam_models_loaded') }}"
+	data-fail="{{ phrase('nerospam_connection_fail') }}"
+	data-error="{{ phrase('nerospam_connection_error') }}"
+	data-recommended="{{ phrase('nerospam_recommended_models') }}"
+	data-available="{{ phrase('nerospam_available_models') }}"
+	hidden="hidden"></div>
+
+<script>
+(function() {
+	'use strict';
+
+	var tools = document.getElementById('nerospamLlmTools');
+	if (!tools) { return; }
+
+	var testUrl = tools.getAttribute('data-test-url');
+	if (!testUrl) { return; }
+
+	var backendSelect = document.querySelector('select[name="options[nerospam_llm_backend]"]');
+	if (!backendSelect) { return; }
+
+	function phrase(key) { return tools.getAttribute('data-' + key) || ''; }
+
+	var recommended = {
+		ollama: ['qwen2.5:3b', 'qwen2.5:7b', 'llama3.1:8b', 'llama3.2:3b', 'llama3.2:1b', 'llama3.3:70b', 'mistral:7b', 'gemma2:9b'],
+		openai: ['gpt-4o-mini', 'gpt-4o', 'gpt-4-turbo', 'gpt-4.1-mini', 'gpt-4.1', 'gpt-3.5-turbo'],
+		yandexgpt: ['yandexgpt/latest', 'yandexgpt/rc', 'yandexgpt/deprecated', 'yandexgpt-lite/latest', 'yandexgpt-lite/rc', 'yandexgpt/32k', 'yandexgpt/latest@synopsis', 'yandexgpt/latest@summarization']
+	};
+
+	var byBackend = {
+		ollama: {
+			input: 'nerospam_ollama_model',
+			url: 'nerospam_ollama_url',
+			key: null,
+			folder: null
+		},
+		openai: {
+			input: 'nerospam_openai_model',
+			url: 'nerospam_openai_url',
+			key: 'nerospam_openai_key',
+			folder: null
+		},
+		yandexgpt: {
+			input: 'nerospam_yandex_model',
+			url: null,
+			key: 'nerospam_yandex_key',
+			folder: 'nerospam_yandex_folder'
+		}
+	};
+
+	function selector(name) { return 'input[name="options[' + name + ']"]'; }
+
+	function fillSelect(select, models, current) {
+		var out = '';
+		for (var i = 0; i < models.length; i++) {
+			var n = String(models[i]).split('"').join('&quot;');
+			out += '<option value="' + n + '"' + (n === current ? ' selected' : '') + '>' + n + '</option>';
+		}
+		select.innerHTML = out;
+	}
+
+	function addRecommendedList(backendKey, entry) {
+		var input = document.querySelector(selector(entry.input));
+		if (!input) { return; }
+
+		var hintWrap = document.createElement('div');
+		hintWrap.className = 'formRow-explain';
+		hintWrap.style.cssText = 'padding-top: 6px;';
+		var hintLabel = document.createElement('label');
+		hintLabel.style.cssText = 'margin-right: 6px;';
+		hintLabel.textContent = phrase('recommended') + ':';
+		hintWrap.appendChild(hintLabel);
+
+		var hintText = document.createElement('span');
+		hintText.textContent = (recommended[backendKey] || []).join(', ');
+		hintWrap.appendChild(hintText);
+
+		input.parentNode.insertBefore(hintWrap, input.nextSibling);
+
+		var wrap = document.createElement('div');
+		wrap.className = 'formRow-explain';
+		wrap.style.cssText = 'padding-top: 6px;';
+		var label = document.createElement('label');
+		label.style.cssText = 'margin-right: 6px;';
+		label.textContent = phrase('available') + ':';
+		wrap.appendChild(label);
+
+		var select = document.createElement('select');
+		select.className = 'input';
+		fillSelect(select, recommended[backendKey] || [], input.value);
+		select.addEventListener('change', function() {
+			if (select.value) { input.value = select.value; }
+		});
+		wrap.appendChild(select);
+
+		input.parentNode.insertBefore(wrap, hintWrap.nextSibling);
+		entry.select = select;
+	}
+
+	Object.keys(byBackend).forEach(function(backendKey) {
+		addRecommendedList(backendKey, byBackend[backendKey]);
+	});
+
+	var btnWrap = document.createElement('div');
+	btnWrap.style.cssText = 'margin: 10px 0 0;';
+
+	var btn = document.createElement('button');
+	btn.type = 'button';
+	btn.className = 'button button--link';
+	btn.textContent = phrase('check');
+
+	var status = document.createElement('span');
+	status.className = 'u-muted';
+	status.style.cssText = 'margin-left: 8px;';
+
+	btnWrap.appendChild(btn);
+	btnWrap.appendChild(status);
+
+	var backendRow = backendSelect.closest('.formRow');
+	var insertTarget = backendRow ? backendRow.parentNode : backendSelect.parentNode;
+	var referenceNode = backendRow || backendSelect;
+	insertTarget.insertBefore(btnWrap, referenceNode);
+
+	function setError(text) {
+		status.style.color = '#c00';
+		status.textContent = text;
+	}
+
+	function setOk(text) {
+		status.style.color = '#2e8b57';
+		status.textContent = text;
+	}
+
+	btn.addEventListener('click', function() {
+		var b = backendSelect.value;
+		var entry = byBackend[b];
+		if (!entry) { return; }
+
+		var input = document.querySelector(selector(entry.input));
+
+		btn.disabled = true;
+		status.style.color = '';
+		status.textContent = phrase('pending');
+
+		var params = new URLSearchParams();
+		params.set('options[nerospam_llm_backend]', b);
+		['url', 'key', 'folder'].forEach(function(field) {
+			var optName = entry[field];
+			if (!optName) { return; }
+			var fieldEl = document.querySelector(selector(optName));
+			if (fieldEl) { params.set('options[' + optName + ']', fieldEl.value); }
+		});
+		if (input) { params.set('options[' + entry.input + ']', input.value); }
+		var timeoutEl = document.querySelector(selector('nerospam_timeout'));
+		if (timeoutEl) { params.set('options[nerospam_timeout]', timeoutEl.value); }
+
+		fetch(testUrl + '&' + params.toString(), {
+			headers: { 'X-Requested-With': 'XMLHttpRequest' }
+		})
+		.then(function(r) { return r.json(); })
+		.then(function(res) {
+			var models = res.models || [];
+			if (res.ok && entry.select) {
+				fillSelect(entry.select, models.length ? models : recommended[b] || [], input ? input.value : '');
+			}
+			if (res.ok) {
+				var extra = res.version ? ' (' + res.version + ')' : '';
+				setOk(models.length ? phrase('models-loaded') + ': ' + models.length + extra : phrase('ok') + extra);
+			} else {
+				setError(phrase('fail') + ' ' + (res.message || ''));
+			}
+		})
+		.catch(function() { setError(phrase('error')); })
+		.finally(function() { btn.disabled = false; });
+	});
+})();
+</script>]]></template>
+</templates>

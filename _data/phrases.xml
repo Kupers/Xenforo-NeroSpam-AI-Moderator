@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<phrases>
+  <phrase title="option_group.neroSpam" global_cache="1" version_id="1000084" version_string="1.0.13"><![CDATA[NeroSpam]]></phrase>
+  <phrase title="option_group_description.neroSpam" global_cache="1" version_id="1000071" version_string="1.0.1"><![CDATA[AI-powered content moderation. Analyzes messages with an LLM backend (Ollama, OpenAI or YandexGPT), applies per-category actions (log, moderate, delete), supports per-thread AI auto-responses and StopForumSpam submission.]]></phrase>
+  <phrase title="option.nerospam_enabled" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Enable NeroSpam AI Moderator]]></phrase>
+  <phrase title="option_explain.nerospam_enabled" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[When enabled, content will be analyzed by the AI moderator using the configured LLM backend.]]></phrase>
+  <phrase title="option.nerospam_moderation_mode" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Moderation mode]]></phrase>
+  <phrase title="option_explain.nerospam_moderation_mode" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Post-moderation checks content after it is posted. Pre-moderation checks before it is saved.]]></phrase>
+  <phrase title="option.nerospam_min_length" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Minimum message length]]></phrase>
+  <phrase title="option_explain.nerospam_min_length" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Messages shorter than this length will not be checked.]]></phrase>
+  <phrase title="option.nerospam_skip_moderators" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Skip moderators and admins]]></phrase>
+  <phrase title="option_explain.nerospam_skip_moderators" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Content from administrators and moderators is never checked.]]></phrase>
+  <phrase title="option.nerospam_flag_urls" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Flag messages with URLs]]></phrase>
+  <phrase title="option_explain.nerospam_flag_urls" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Automatically marks messages containing http://, https:// or www. as advertising.]]></phrase>
+  <phrase title="option.nerospam_blacklist" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Blacklist keywords]]></phrase>
+  <phrase title="option_explain.nerospam_blacklist" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[One word or phrase per line. Messages containing any of these will be blocked automatically.]]></phrase>
+  <phrase title="option.nerospam_logging" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Enable logging]]></phrase>
+  <phrase title="option_explain.nerospam_logging" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Writes all AI moderation decisions to the NeroSpam log.]]></phrase>
+  <phrase title="option.nerospam_llm_backend" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[LLM backend]]></phrase>
+  <phrase title="option_explain.nerospam_llm_backend" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Which AI service to use for content analysis.]]></phrase>
+  <phrase title="option.nerospam_ollama_url" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Ollama URL]]></phrase>
+  <phrase title="option_explain.nerospam_ollama_url" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Base URL of your Ollama instance.]]></phrase>
+  <phrase title="option.nerospam_ollama_model" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Ollama model]]></phrase>
+  <phrase title="option.nerospam_openai_url" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[OpenAI-compatible API URL]]></phrase>
+  <phrase title="option_explain.nerospam_openai_url" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Base URL of an OpenAI-compatible API endpoint.]]></phrase>
+  <phrase title="option.nerospam_openai_key" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[OpenAI API key]]></phrase>
+  <phrase title="option.nerospam_openai_model" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[OpenAI model]]></phrase>
+  <phrase title="option.nerospam_yandex_key" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[YandexGPT API key]]></phrase>
+  <phrase title="option.nerospam_yandex_folder" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Yandex Cloud folder ID]]></phrase>
+  <phrase title="option.nerospam_yandex_model" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[YandexGPT model]]></phrase>
+  <phrase title="option.nerospam_timeout" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[LLM request timeout (seconds)]]></phrase>
+  <phrase title="option.nerospam_spam_threshold" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Spam score threshold]]></phrase>
+  <phrase title="option_explain.nerospam_spam_threshold" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Messages with a spam score above this value will be treated as spam.]]></phrase>
+  <phrase title="option.nerospam_action_spam" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Action: Spam]]></phrase>
+  <phrase title="option.nerospam_action_ad" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Action: Advertising]]></phrase>
+  <phrase title="option.nerospam_action_insult" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Action: Insults]]></phrase>
+  <phrase title="option.nerospam_action_malicious" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Action: Malicious content]]></phrase>
+  <phrase title="option.nerospam_action_hate" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Action: Hate speech]]></phrase>
+  <phrase title="option.nerospam_group_excluded" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Exempt user groups]]></phrase>
+  <phrase title="option_explain.nerospam_group_excluded" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Users in these groups are never checked by the AI moderator. Use for paid members and trusted users.]]></phrase>
+  <phrase title="option.nerospam_group_actions" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Per-group moderation actions]]></phrase>
+  <phrase title="option_explain.nerospam_group_actions" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Override the default moderation action for specific user groups.]]></phrase>
+  <phrase title="option.nerospam_bot_user_id" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[AI bot user ID]]></phrase>
+  <phrase title="option_explain.nerospam_bot_user_id" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[The user ID of the AI bot that performs moderation actions. This user must have moderator status.]]></phrase>
+  <phrase title="option.nerospam_sfs_submit" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Submit spam data to StopForumSpam]]></phrase>
+  <phrase title="option_explain.nerospam_sfs_submit" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[When a user is spam-cleaned, their data is submitted to StopForumSpam.]]></phrase>
+  <phrase title="option.nerospam_sfs_api_key" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[StopForumSpam API key]]></phrase>
+  <phrase title="option.nerospam_ai_respond_default" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Enable AI responses by default]]></phrase>
+  <phrase title="option.nerospam_ai_respond_default_context" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Default AI response context]]></phrase>
+  <phrase title="option.nerospam_ai_respond_default_trigger" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Default AI response trigger]]></phrase>
+  <phrase title="option.nerospam_ai_respond_default_max" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Default max AI responses per thread]]></phrase>
+  <phrase title="option.nerospam_ai_respond_default_cooldown" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Default AI response cooldown (seconds)]]></phrase>
+  <phrase title="option.nerospam_ai_respond_show_options" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Show AI response options in thread form]]></phrase>
+  <phrase title="option_explain.nerospam_ai_respond_show_options" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[When enabled, the AI response options are shown in the new thread and thread edit forms.]]></phrase>
+  <phrase title="nerospam_category_normal" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Normal]]></phrase>
+  <phrase title="nerospam_category_spam" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Spam]]></phrase>
+  <phrase title="nerospam_category_ad" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Advertising]]></phrase>
+  <phrase title="nerospam_category_insult" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Insults]]></phrase>
+  <phrase title="nerospam_category_malicious" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Malicious content]]></phrase>
+  <phrase title="nerospam_category_hate" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Hate speech]]></phrase>
+  <phrase title="nerospam_category_extremism" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Extremism]]></phrase>
+  <phrase title="nerospam_category_political" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Political]]></phrase>
+  <phrase title="nerospam_admin_permission_required" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[You do not have permission to manage NeroSpam AI Moderator.]]></phrase>
+  <phrase title="nerospam_ai_detected" global_cache="1" version_id="1000079" version_string="1.0.8"><![CDATA[AI moderation detected spam (category: {category}, score: {score}): {reason}]]></phrase>
+  <phrase title="nerospam_llm_not_configured" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[LLM backend is not configured. Check the NeroSpam options.]]></phrase>
+  <phrase title="nerospam_logs_cleared_x_entries" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Cleared {count} log entries.]]></phrase>
+  <phrase title="nerospam_nav_overview" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Overview]]></phrase>
+  <phrase title="nerospam_nav_logs" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Moderation Log]]></phrase>
+  <phrase title="nerospam_nav_test" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Test Message]]></phrase>
+  <phrase title="nerospam_nav_options" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Settings]]></phrase>
+  <phrase title="nerospam_prefilter" global_cache="1" version_id="1000079" version_string="1.0.8"><![CDATA[Message matched prefilter rules: {reason}]]></phrase>
+  <phrase title="nerospam_title" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[NeroSpam AI Moderator]]></phrase>
+  <phrase title="nerospam_stats_total" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Total checks]]></phrase>
+  <phrase title="nerospam_stats_today" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Checks today]]></phrase>
+  <phrase title="nerospam_stats_by_action" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[By action]]></phrase>
+  <phrase title="nerospam_stats_by_category" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[By category]]></phrase>
+  <phrase title="nerospam_log_date" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Date]]></phrase>
+  <phrase title="nerospam_log_user" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[User]]></phrase>
+  <phrase title="nerospam_log_ip" global_cache="1" version_id="1000095" version_string="1.0.24"><![CDATA[IP address]]></phrase>
+  <phrase title="nerospam_log_content" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Content]]></phrase>
+  <phrase title="nerospam_log_action" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Action]]></phrase>
+  <phrase title="nerospam_log_score" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Score]]></phrase>
+  <phrase title="nerospam_log_category" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Category]]></phrase>
+  <phrase title="nerospam_log_reason" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Reason]]></phrase>
+  <phrase title="nerospam_log_excerpt" global_cache="1" version_id="1000094" version_string="1.0.23"><![CDATA[Message text]]></phrase>
+  <phrase title="nerospam_log_empty" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[No log entries yet.]]></phrase>
+  <phrase title="nerospam_log_clear" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Clear log]]></phrase>
+  <phrase title="nerospam_log_open" global_cache="1" version_id="1000088" version_string="1.0.17"><![CDATA[Open]]></phrase>
+  <phrase title="nerospam_content_post" global_cache="1" version_id="1000088" version_string="1.0.17"><![CDATA[Post]]></phrase>
+  <phrase title="nerospam_content_thread" global_cache="1" version_id="1000088" version_string="1.0.17"><![CDATA[Thread]]></phrase>
+  <phrase title="nerospam_content_user" global_cache="1" version_id="1000088" version_string="1.0.17"><![CDATA[User]]></phrase>
+  <phrase title="nerospam_content_unknown" global_cache="1" version_id="1000088" version_string="1.0.17"><![CDATA[Not available]]></phrase>
+  <phrase title="nerospam_content_profile_post" global_cache="1" version_id="1000089" version_string="1.0.18"><![CDATA[Profile post]]></phrase>
+  <phrase title="nerospam_content_profile_post_comment" global_cache="1" version_id="1000089" version_string="1.0.18"><![CDATA[Profile post comment]]></phrase>
+  <phrase title="nerospam_content_conversation" global_cache="1" version_id="1000089" version_string="1.0.18"><![CDATA[Direct message]]></phrase>
+  <phrase title="nerospam_content_contact" global_cache="1" version_id="1000089" version_string="1.0.18"><![CDATA[Contact form]]></phrase>
+  <phrase title="nerospam_content_user_check" global_cache="1" version_id="1000098" version_string="1.0.27"><![CDATA[Account check]]></phrase>
+  <phrase title="nerospam_content_legacy_no_text" global_cache="1" version_id="1000098" version_string="1.0.27"><![CDATA[Text was not saved (old entry)]]></phrase>
+  <phrase title="nerospam_user_guest" global_cache="1" version_id="1000088" version_string="1.0.17"><![CDATA[Guest]]></phrase>
+  <phrase title="nerospam_user_deleted_id" global_cache="1" version_id="1000088" version_string="1.0.17"><![CDATA[Deleted user (ID {id})]]></phrase>
+  <phrase title="nerospam_test_title" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Test AI moderation]]></phrase>
+  <phrase title="nerospam_test_message" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Message]]></phrase>
+  <phrase title="nerospam_test_submit" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Check message]]></phrase>
+  <phrase title="nerospam_check_enabled" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[NeroSpam AI moderation]]></phrase>
+  <phrase title="nerospam_check_enabled_hint" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Run AI moderation checks on messages in this thread.]]></phrase>
+  <phrase title="nerospam_check_enabled_label" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Enable NeroSpam]]></phrase>
+  <phrase title="nerospam_ai_respond" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[AI auto-responses]]></phrase>
+  <phrase title="nerospam_ai_respond_hint" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Reply to thread messages with an AI-generated response.]]></phrase>
+  <phrase title="nerospam_ai_respond_label" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Enable AI auto-responses]]></phrase>
+  <phrase title="nerospam_ai_context" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Extra context for AI]]></phrase>
+  <phrase title="nerospam_ai_trigger" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Reply trigger]]></phrase>
+  <phrase title="nerospam_ai_trigger_all" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Reply to all posts]]></phrase>
+  <phrase title="nerospam_ai_trigger_quotes" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Reply only when quoted]]></phrase>
+  <phrase title="nerospam_ai_trigger_first" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Reply only to the first post]]></phrase>
+  <phrase title="nerospam_ai_max_replies" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Max bot replies (0 = unlimited)]]></phrase>
+  <phrase title="nerospam_ai_cooldown" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Cooldown between replies (seconds)]]></phrase>
+  <phrase title="nerospam_result_spam" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Spam]]></phrase>
+  <phrase title="nerospam_result_yes" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Yes]]></phrase>
+  <phrase title="nerospam_result_no" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[No]]></phrase>
+  <phrase title="nerospam_user_unknown" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Unknown]]></phrase>
+  <phrase title="nerospam_action_none" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Do nothing]]></phrase>
+  <phrase title="nerospam_action_allowed" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Allowed]]></phrase>
+  <phrase title="nerospam_action_log" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Log only]]></phrase>
+  <phrase title="nerospam_action_default" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Default (per category)]]></phrase>
+  <phrase title="nerospam_no_user_groups" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[No user groups available.]]></phrase>
+  <phrase title="nerospam_action_moderate" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Moderation queue]]></phrase>
+  <phrase title="nerospam_action_delete" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Delete]]></phrase>
+  <phrase title="option_explain.nerospam_action_spam" global_cache="1" version_id="1000073" version_string="1.0.3"><![CDATA[Set how messages classified as spam are handled.]]></phrase>
+  <phrase title="option_explain.nerospam_action_ad" global_cache="1" version_id="1000073" version_string="1.0.3"><![CDATA[Set how messages classified as advertising are handled.]]></phrase>
+  <phrase title="option_explain.nerospam_action_insult" global_cache="1" version_id="1000073" version_string="1.0.3"><![CDATA[Set how messages classified as insults are handled.]]></phrase>
+  <phrase title="option_explain.nerospam_action_malicious" global_cache="1" version_id="1000073" version_string="1.0.3"><![CDATA[Set how messages classified as malicious content are handled.]]></phrase>
+  <phrase title="option_explain.nerospam_action_hate" global_cache="1" version_id="1000073" version_string="1.0.3"><![CDATA[Set how messages classified as hate speech are handled.]]></phrase>
+  <phrase title="option_explain.nerospam_ai_respond_default" global_cache="1" version_id="1000073" version_string="1.0.3"><![CDATA[Default state of the AI auto-response toggle on new threads.]]></phrase>
+  <phrase title="option_explain.nerospam_ai_respond_default_context" global_cache="1" version_id="1000073" version_string="1.0.3"><![CDATA[Default AI context used when auto-responding, unless overridden in a thread.]]></phrase>
+  <phrase title="option_explain.nerospam_ai_respond_default_cooldown" global_cache="1" version_id="1000073" version_string="1.0.3"><![CDATA[Default pause between consecutive AI replies in a thread.]]></phrase>
+  <phrase title="option_explain.nerospam_ai_respond_default_max" global_cache="1" version_id="1000073" version_string="1.0.3"><![CDATA[Default maximum number of AI replies per thread (0 = unlimited).]]></phrase>
+  <phrase title="option_explain.nerospam_ai_respond_default_trigger" global_cache="1" version_id="1000073" version_string="1.0.3"><![CDATA[Default rule deciding which posts the AI replies to.]]></phrase>
+  <phrase title="option_explain.nerospam_ollama_model" global_cache="1" version_id="1000073" version_string="1.0.3"><![CDATA[The model ID to use from your Ollama instance.]]></phrase>
+  <phrase title="option_explain.nerospam_openai_key" global_cache="1" version_id="1000073" version_string="1.0.3"><![CDATA[API key for the OpenAI-compatible endpoint.]]></phrase>
+  <phrase title="option_explain.nerospam_openai_model" global_cache="1" version_id="1000073" version_string="1.0.3"><![CDATA[Model name to use (for example gpt-4o-mini).]]></phrase>
+  <phrase title="option_explain.nerospam_sfs_api_key" global_cache="1" version_id="1000073" version_string="1.0.3"><![CDATA[API key used when submitting spam data to StopForumSpam.]]></phrase>
+  <phrase title="option_explain.nerospam_timeout" global_cache="1" version_id="1000073" version_string="1.0.3"><![CDATA[Maximum time an LLM request may take before it is abandoned.]]></phrase>
+  <phrase title="option_explain.nerospam_yandex_folder" global_cache="1" version_id="1000073" version_string="1.0.3"><![CDATA[Folder ID of the Yandex Cloud project that owns the API key.]]></phrase>
+  <phrase title="option_explain.nerospam_yandex_key" global_cache="1" version_id="1000073" version_string="1.0.3"><![CDATA[API key for YandexGPT.]]></phrase>
+  <phrase title="option_explain.nerospam_yandex_model" global_cache="1" version_id="1000073" version_string="1.0.3"><![CDATA[YandexGPT model to use.]]></phrase>
+  <phrase title="admin_navigation.neroSpam" version_id="1000084" version_string="1.0.13"><![CDATA[NeroSpam]]></phrase>
+  <phrase title="admin_navigation.neroSpamOverview" version_id="1000075" version_string="1.0.5"><![CDATA[Overview]]></phrase>
+  <phrase title="admin_navigation.neroSpamLogs" version_id="1000075" version_string="1.0.5"><![CDATA[Logs]]></phrase>
+  <phrase title="admin_navigation.neroSpamTest" version_id="1000075" version_string="1.0.5"><![CDATA[Test]]></phrase>
+  <phrase title="admin_navigation.neroSpamOptions" version_id="1000075" version_string="1.0.5"><![CDATA[Options]]></phrase>
+  <phrase title="nerospam_check_connection" version_id="1000076" version_string="1.0.6"><![CDATA[Check connection]]></phrase>
+  <phrase title="nerospam_checking" version_id="1000076" version_string="1.0.6"><![CDATA[Checking...]]></phrase>
+  <phrase title="nerospam_connection_ok" version_id="1000076" version_string="1.0.6"><![CDATA[Connection OK]]></phrase>
+  <phrase title="nerospam_models_loaded" version_id="1000076" version_string="1.0.6"><![CDATA[models loaded]]></phrase>
+  <phrase title="nerospam_connection_fail" version_id="1000076" version_string="1.0.6"><![CDATA[Connection failed:]]></phrase>
+  <phrase title="nerospam_connection_error" version_id="1000076" version_string="1.0.6"><![CDATA[Could not check the connection (request error)]]></phrase>
+  <phrase title="nerospam_recommended_models" version_id="1000076" version_string="1.0.6"><![CDATA[Recommended]]></phrase>
+<phrase title="nerospam_available_models" version_id="1000076" version_string="1.0.6"><![CDATA[Available]]></phrase>
+  <phrase title="nerospam_mode_post" global_cache="1" version_id="1000086" version_string="1.0.15"><![CDATA[Post-moderation (check after posting)]]></phrase>
+  <phrase title="nerospam_mode_pre" global_cache="1" version_id="1000086" version_string="1.0.15"><![CDATA[Pre-moderation (check before posting)]]></phrase>
+  <phrase title="nerospam_backend_ollama" global_cache="1" version_id="1000086" version_string="1.0.15"><![CDATA[Ollama (local)]]></phrase>
+  <phrase title="nerospam_backend_openai" global_cache="1" version_id="1000086" version_string="1.0.15"><![CDATA[OpenAI-compatible]]></phrase>
+  <phrase title="nerospam_backend_yandexgpt" global_cache="1" version_id="1000086" version_string="1.0.15"><![CDATA[YandexGPT]]></phrase>
+  <phrase title="nerospam_trigger_all" global_cache="1" version_id="1000086" version_string="1.0.15"><![CDATA[Reply to all posts]]></phrase>
+  <phrase title="nerospam_trigger_quotes" global_cache="1" version_id="1000086" version_string="1.0.15"><![CDATA[Reply only when quoted]]></phrase>
+  <phrase title="nerospam_trigger_first" global_cache="1" version_id="1000086" version_string="1.0.15"><![CDATA[Reply only to the first post]]></phrase>
+  <phrase title="option.nerospam_user_action_spam" global_cache="1" version_id="1000087" version_string="1.0.16"><![CDATA[User action: Spam]]></phrase>
+  <phrase title="option.nerospam_user_action_ad" global_cache="1" version_id="1000087" version_string="1.0.16"><![CDATA[User action: Advertising]]></phrase>
+  <phrase title="option.nerospam_user_action_insult" global_cache="1" version_id="1000087" version_string="1.0.16"><![CDATA[User action: Insults]]></phrase>
+  <phrase title="option.nerospam_user_action_malicious" global_cache="1" version_id="1000087" version_string="1.0.16"><![CDATA[User action: Malicious content]]></phrase>
+  <phrase title="option.nerospam_user_action_hate" global_cache="1" version_id="1000087" version_string="1.0.16"><![CDATA[User action: Hate speech]]></phrase>
+  <phrase title="option_explain.nerospam_user_action_spam" global_cache="1" version_id="1000087" version_string="1.0.16"><![CDATA[What to do with the author when the AI classifies their content as spam.]]></phrase>
+  <phrase title="option_explain.nerospam_user_action_ad" global_cache="1" version_id="1000087" version_string="1.0.16"><![CDATA[What to do with the author when the AI classifies their content as advertising.]]></phrase>
+  <phrase title="option_explain.nerospam_user_action_insult" global_cache="1" version_id="1000087" version_string="1.0.16"><![CDATA[What to do with the author when the AI classifies their content as insults.]]></phrase>
+  <phrase title="option_explain.nerospam_user_action_malicious" global_cache="1" version_id="1000087" version_string="1.0.16"><![CDATA[What to do with the author when the AI classifies their content as malicious.]]></phrase>
+  <phrase title="option_explain.nerospam_user_action_hate" global_cache="1" version_id="1000087" version_string="1.0.16"><![CDATA[What to do with the author when the AI classifies their content as hate speech.]]></phrase>
+  <phrase title="option.nerospam_ban_days" global_cache="1" version_id="1000087" version_string="1.0.16"><![CDATA[Ban length (days)]]></phrase>
+  <phrase title="option_explain.nerospam_ban_days" global_cache="1" version_id="1000087" version_string="1.0.16"><![CDATA[Used by the "Ban for a period" user action. 0 means a permanent ban.]]></phrase>
+  <phrase title="option.nerospam_ban_delete_content" global_cache="1" version_id="1000087" version_string="1.0.16"><![CDATA[Delete all user messages when banning]]></phrase>
+  <phrase title="option_explain.nerospam_ban_delete_content" global_cache="1" version_id="1000087" version_string="1.0.16"><![CDATA[If enabled, all messages by the banned user are removed (moved to the trash) when a ban is applied.]]></phrase>
+  <phrase title="nerospam_user_action_none" global_cache="1" version_id="1000087" version_string="1.0.16"><![CDATA[Do not touch the user]]></phrase>
+  <phrase title="nerospam_user_action_ban_permanent" global_cache="1" version_id="1000087" version_string="1.0.16"><![CDATA[Ban permanently]]></phrase>
+  <phrase title="nerospam_user_action_ban_temp" global_cache="1" version_id="1000087" version_string="1.0.16"><![CDATA[Ban for a period]]></phrase>
+  <phrase title="nerospam_action_banned" global_cache="1" version_id="1000087" version_string="1.0.16"><![CDATA[Banned]]></phrase>
+  <phrase title="nerospam_action_rejected" global_cache="1" version_id="1000093" version_string="1.0.22"><![CDATA[Rejected (not sent)]]></phrase>
+  <phrase title="nerospam_ban_reason" global_cache="1" version_id="1000087" version_string="1.0.16"><![CDATA[Automatically banned by NeroSpam: {category}]]></phrase>
+</phrases>

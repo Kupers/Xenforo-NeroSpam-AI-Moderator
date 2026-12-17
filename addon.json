@@ -1,0 +1,21 @@
+{
+    "title": "NeroSpam AI Moderator",
+    "description": "AI-powered content moderation with LLM backend support, per-group rules, per-thread AI auto-responses, and StopForumSpam integration.",
+    "version_id": 1000100,
+    "version_string": "1.0.29",
+    "author": "Kuper",
+    "dev": "Kuper",
+    "dev_url": "https://github.com/Kupers/Xenforo-NeroSpam-AI-Moderator",
+    "license": "MIT",
+    "icon": "icon.png",
+    "require": {
+        "php": [
+            "8.0.0",
+            "PHP 8.0.0"
+        ],
+        "XF": [
+            2030000,
+            "XenForo 2.3.0"
+        ]
+    }
+}
