@@ -35,7 +35,9 @@
   <phrase title="option.nerospam_sfs_submit" addon_id="Kuper/NeroSpam" version_id="1000071" version_string="1.0.1"><![CDATA[Отправлять спам-данные в StopForumSpam]]></phrase>
   <phrase title="option_explain.nerospam_sfs_submit" addon_id="Kuper/NeroSpam" version_id="1000071" version_string="1.0.1"><![CDATA[При удалении пользователя за спам его данные отправляются в StopForumSpam.]]></phrase>
   <phrase title="option.nerospam_bot_user_id" addon_id="Kuper/NeroSpam" version_id="1000071" version_string="1.0.1"><![CDATA[ID пользователя-бота]]></phrase>
-  <phrase title="option_explain.nerospam_bot_user_id" addon_id="Kuper/NeroSpam" version_id="1000071" version_string="1.0.1"><![CDATA[ID пользователя-бота, выполняющего действия модерации. Этот пользователь должен иметь статус модератора.]]></phrase>
+  <phrase title="option_explain.nerospam_bot_user_id" addon_id="Kuper/NeroSpam" version_id="1000071" version_string="1.0.1"><![CDATA[Пользователь, от имени которого бот отвечает в темах и выполняет действия модерации. Выберите его по имени. Если не выбран, автоответы ИИ не работают.]]></phrase>
+  <phrase title="nerospam_bot_user_placeholder" addon_id="Kuper/NeroSpam" version_id="1000101" version_string="1.0.30"><![CDATA[Начните вводить имя пользователя]]></phrase>
+  <phrase title="nerospam_bot_user_explain" addon_id="Kuper/NeroSpam" version_id="1000101" version_string="1.0.30"><![CDATA[Если пользователь не выбран, автоответы ИИ и действия бота отключены.]]></phrase>
   <phrase title="option.nerospam_group_actions" addon_id="Kuper/NeroSpam" version_id="1000071" version_string="1.0.1"><![CDATA[Действия модерации по группам]]></phrase>
   <phrase title="option_explain.nerospam_group_actions" addon_id="Kuper/NeroSpam" version_id="1000071" version_string="1.0.1"><![CDATA[Переопределить действие модерации по умолчанию для определённых групп пользователей.]]></phrase>
   <phrase title="option.nerospam_group_excluded" addon_id="Kuper/NeroSpam" version_id="1000071" version_string="1.0.1"><![CDATA[Исключённые группы]]></phrase>

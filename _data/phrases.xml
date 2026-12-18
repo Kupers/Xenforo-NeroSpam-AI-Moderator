@@ -42,6 +42,8 @@
   <phrase title="option_explain.nerospam_group_actions" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Override the default moderation action for specific user groups.]]></phrase>
   <phrase title="option.nerospam_bot_user_id" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[AI bot user ID]]></phrase>
   <phrase title="option_explain.nerospam_bot_user_id" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[The user ID of the AI bot that performs moderation actions. This user must have moderator status.]]></phrase>
+  <phrase title="nerospam_bot_user_placeholder" global_cache="1" version_id="1000101" version_string="1.0.30"><![CDATA[Start typing a username]]></phrase>
+  <phrase title="nerospam_bot_user_explain" global_cache="1" version_id="1000101" version_string="1.0.30"><![CDATA[Pick the user the bot will post as. If empty, AI auto-replies and moderation actions are disabled.]]></phrase>
   <phrase title="option.nerospam_sfs_submit" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Submit spam data to StopForumSpam]]></phrase>
   <phrase title="option_explain.nerospam_sfs_submit" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[When a user is spam-cleaned, their data is submitted to StopForumSpam.]]></phrase>
   <phrase title="option.nerospam_sfs_api_key" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[StopForumSpam API key]]></phrase>

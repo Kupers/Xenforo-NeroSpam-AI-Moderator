@@ -8,7 +8,7 @@ class OpenAi extends Transport
     {
         try {
             $messages = $this->getModerationMessages($message, $context);
-            $response = $this->chat($messages);
+            $response = $this->chat($messages, null, true);
 
             if (!$response) {
                 return $this->defaultResult('empty_response');
@@ -21,7 +21,7 @@ class OpenAi extends Transport
         }
     }
 
-    public function chat(array $messages, ?string $model = null): ?string
+    public function chat(array $messages, ?string $model = null, bool $jsonMode = false): ?string
     {
         $apiKey = $this->opt('nerospam_openai_key', '');
         if (!$apiKey) {
@@ -32,14 +32,18 @@ class OpenAi extends Transport
         $model = $model ?: $this->opt('nerospam_openai_model', 'gpt-4o-mini');
         $timeout = (int) $this->opt('nerospam_timeout', 60) ?: 60;
 
+        $payload = [
+            'model' => $model,
+            'messages' => $messages,
+            'temperature' => $jsonMode ? 0.1 : 0.7,
+        ];
+        if ($jsonMode) {
+            $payload['response_format'] = ['type' => 'json_object'];
+        }
+
         $client = $this->app->http()->client();
         $response = $client->post($baseUrl . '/chat/completions', [
-            'json' => [
-                'model' => $model,
-                'messages' => $messages,
-                'temperature' => 0.1,
-                'response_format' => ['type' => 'json_object'],
-            ],
+            'json' => $payload,
             'timeout' => $timeout,
             'headers' => [
                 'Content-Type' => 'application/json',

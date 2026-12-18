@@ -55,7 +55,7 @@ abstract class Transport
 
     abstract public function moderate(string $message, array $context = []): array;
 
-    abstract public function chat(array $messages, ?string $model = null): ?string;
+    abstract public function chat(array $messages, ?string $model = null, bool $jsonMode = false): ?string;
 
     abstract public function testConnection(): array;
 

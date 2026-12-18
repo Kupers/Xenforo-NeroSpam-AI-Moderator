@@ -8,7 +8,7 @@ class YandexGpt extends Transport
     {
         try {
             $messages = $this->getModerationMessages($message, $context);
-            $response = $this->chat($messages);
+            $response = $this->chat($messages, null, true);
 
             if (!$response) {
                 return $this->defaultResult('empty_response');
@@ -21,7 +21,7 @@ class YandexGpt extends Transport
         }
     }
 
-    public function chat(array $messages, ?string $model = null): ?string
+    public function chat(array $messages, ?string $model = null, bool $jsonMode = false): ?string
     {
         $apiKey = $this->opt('nerospam_yandex_key', '');
         $folderId = $this->opt('nerospam_yandex_folder', '');
@@ -47,7 +47,7 @@ class YandexGpt extends Transport
                 'modelUri' => $modelUri,
                 'completionOptions' => [
                     'stream' => false,
-                    'temperature' => 0.1,
+                    'temperature' => $jsonMode ? 0.1 : 0.7,
                     'maxTokens' => 2000,
                 ],
                 'messages' => $formattedMessages,

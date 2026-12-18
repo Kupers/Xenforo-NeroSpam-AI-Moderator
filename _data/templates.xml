@@ -183,6 +183,22 @@
 		</div>
 	</div>
 </xf:if>]]></template>
+  <template type="admin" title="nerospam_bot_user_chooser" version_id="1000101" version_string="1.0.30"><![CDATA[<xf:formrow
+	rowtype="inputLabelPair"
+	label="{$option.title}"
+	hint="{$hintHtml}"
+	explain="{$explainHtml}"
+	rowclass="{$rowClass}">
+
+	<xf:textbox
+		name="{$inputName}"
+		value="{$option.option_value}"
+		placeholder="{{ phrase('nerospam_bot_user_placeholder') }}"
+		data-xf-init="auto-complete"
+		data-complete-url="{{ link('admin:users/search/auto-complete') }}"
+		data-complete-value="user_id" />
+	<div class="formRow-explain">{{ phrase('nerospam_bot_user_explain') }}</div>
+</xf:formrow>]]></template>
   <template type="admin" title="nerospam_group_actions_option" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:formrow rowtype="inputLabelPair"
 	label="{$option.title}"
 	hint="{$hintHtml}"

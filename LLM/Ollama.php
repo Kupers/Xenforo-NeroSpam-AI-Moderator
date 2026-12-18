@@ -10,7 +10,7 @@ class Ollama extends Transport
             $messages = $this->getModerationMessages($message, $context);
             $model = $this->opt('nerospam_ollama_model', 'qwen2.5:3b');
 
-            $response = $this->chat($messages, $model);
+            $response = $this->chat($messages, $model, true);
             if (!$response) {
                 return $this->defaultResult('empty_response');
             }
@@ -22,7 +22,7 @@ class Ollama extends Transport
         }
     }
 
-    public function chat(array $messages, ?string $model = null): ?string
+    public function chat(array $messages, ?string $model = null, bool $jsonMode = false): ?string
     {
         $url = rtrim((string) $this->opt('nerospam_ollama_url', 'http://localhost:11434'), '/');
         $model = $model ?: $this->opt('nerospam_ollama_model', 'qwen2.5:3b');
@@ -34,9 +34,8 @@ class Ollama extends Transport
                 'model' => $model,
                 'messages' => $messages,
                 'stream' => false,
-                'format' => 'json',
                 'options' => [
-                    'temperature' => 0.1,
+                    'temperature' => $jsonMode ? 0.1 : 0.7,
                 ],
             ],
             'timeout' => $timeout,
