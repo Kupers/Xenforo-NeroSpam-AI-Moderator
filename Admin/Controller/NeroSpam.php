@@ -249,4 +249,62 @@ class NeroSpam extends AbstractController
             'models' => $transport->listModels(),
         ]);
     }
+
+    public function actionMonitor()
+    {
+        $monitor = new \Kuper\NeroSpam\Service\OllamaMonitor($this->app);
+        $stats = $monitor->getActivityStats();
+        $current = $monitor->getCurrentActivity();
+        $pauseUntil = $monitor->getPauseUntil();
+
+        $viewParams = [
+            'stats' => $stats,
+            'current_activity' => $current,
+            'processing_enabled' => $monitor->isProcessingEnabled(),
+            'pause_until' => $pauseUntil ? date('Y-m-d H:i:s', $pauseUntil) : null,
+        ];
+
+        return $this->view('Kuper\NeroSpam:Admin\Monitor', 'nerospam_monitor', $viewParams);
+    }
+
+    public function actionMonitorToggle()
+    {
+        $this->assertPostOnly();
+
+        $enable = $this->filter('enable', 'bool');
+        $this->app->repository('XF:Option')->updateOptionSkipVerify('nerospam_processing_enabled', $enable ? 1 : 0);
+
+        return $this->redirect($this->buildLink('nerospam/monitor'), \XF::phrase('nerospam_processing_' . ($enable ? 'enabled' : 'disabled')));
+    }
+
+    public function actionMonitorPause()
+    {
+        $this->assertPostOnly();
+
+        $minutes = max(1, min(1440, (int) $this->filter('minutes', 'uint')));
+        $pauseUntil = time() + ($minutes * 60);
+
+        $this->app->repository('XF:Option')->updateOptionSkipVerify('nerospam_pause_until', $pauseUntil);
+
+        return $this->redirect($this->buildLink('nerospam/monitor'), \XF::phrase('nerospam_paused_x_minutes', ['minutes' => $minutes]));
+    }
+
+    public function actionMonitorResume()
+    {
+        $this->assertPostOnly();
+
+        $this->app->repository('XF:Option')->updateOptionSkipVerify('nerospam_pause_until', 0);
+
+        return $this->redirect($this->buildLink('nerospam/monitor'), \XF::phrase('nerospam_resumed'));
+    }
+
+    public function actionMonitorCancelAll()
+    {
+        $this->assertPostOnly();
+
+        $monitor = new \Kuper\NeroSpam\Service\OllamaMonitor($this->app);
+        $count = $monitor->cancelAllProcessing();
+
+        return $this->redirect($this->buildLink('nerospam/monitor'), \XF::phrase('nerospam_cancelled_x_operations', ['count' => $count]));
+    }
 }

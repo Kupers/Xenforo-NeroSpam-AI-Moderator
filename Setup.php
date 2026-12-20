@@ -113,6 +113,48 @@ class Setup extends AbstractSetup
         });
     }
 
+    public function upgrade1000101Step1()
+    {
+        $this->schemaManager()->createTable('xf_nerospam_activity', function (Create $table) {
+            $table->addColumn('activity_id', 'int')->autoIncrement();
+            $table->addColumn('operation', 'varchar', 50);
+            $table->addColumn('content_type', 'varchar', 50);
+            $table->addColumn('content_id', 'int')->unsigned();
+            $table->addColumn('user_id', 'int')->unsigned()->setDefault(0);
+            $table->addColumn('user_name', 'varchar', 100)->setDefault('');
+            $table->addColumn('job_id', 'int')->unsigned()->nullable();
+            $table->addColumn('job_type', 'varchar', 100)->nullable();
+            $table->addColumn('status', 'enum')->values(['queued', 'processing', 'completed', 'failed', 'cancelled'])->setDefault('queued');
+            $table->addColumn('started_at', 'int')->unsigned()->nullable();
+            $table->addColumn('completed_at', 'int')->unsigned()->nullable();
+            $table->addColumn('duration_ms', 'int')->unsigned()->nullable();
+            $table->addColumn('tokens_in', 'int')->unsigned()->nullable();
+            $table->addColumn('tokens_out', 'int')->unsigned()->nullable();
+            $table->addColumn('model', 'varchar', 100)->nullable();
+            $table->addColumn('error', 'text')->nullable();
+            $table->addColumn('prompt_excerpt', 'varchar', 500)->nullable();
+            $table->addColumn('response_excerpt', 'varchar', 500)->nullable();
+            $table->addColumn('ip', 'varbinary', 16)->nullable();
+            $table->addColumn('session_id', 'varchar', 64)->nullable();
+            $table->addKey(['operation'], 'idx_operation');
+            $table->addKey(['user_id'], 'idx_user');
+            $table->addKey(['status'], 'idx_status');
+            $table->addKey(['started_at'], 'idx_started');
+            $table->addKey(['session_id'], 'idx_session');
+        });
+    }
+
+    public function upgrade1000101Step2()
+    {
+        $this->schemaManager()->alterTable('xf_nerospam_log', function (Alter $table) {
+            $table->addColumn('duration_ms', 'int')->unsigned()->nullable();
+            $table->addColumn('tokens_in', 'int')->unsigned()->nullable();
+            $table->addColumn('tokens_out', 'int')->unsigned()->nullable();
+            $table->addColumn('model', 'varchar', 100)->nullable();
+            $table->addColumn('session_id', 'varchar', 64)->nullable();
+        });
+    }
+
     public function uninstallStep1()
     {
         $this->schemaManager()->dropTable('xf_nero_spam_queue');
@@ -128,5 +170,10 @@ class Setup extends AbstractSetup
         $this->schemaManager()->alterTable('xf_thread', function (Alter $table) {
             $table->dropColumns(['nerospam_enabled', 'nerospam_ai_config']);
         });
+    }
+
+    public function uninstallStep4()
+    {
+        $this->schemaManager()->dropTable('xf_nerospam_activity');
     }
 }

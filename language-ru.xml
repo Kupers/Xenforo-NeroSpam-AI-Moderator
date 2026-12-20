@@ -35,7 +35,7 @@
   <phrase title="option.nerospam_sfs_submit" addon_id="Kuper/NeroSpam" version_id="1000071" version_string="1.0.1"><![CDATA[Отправлять спам-данные в StopForumSpam]]></phrase>
   <phrase title="option_explain.nerospam_sfs_submit" addon_id="Kuper/NeroSpam" version_id="1000071" version_string="1.0.1"><![CDATA[При удалении пользователя за спам его данные отправляются в StopForumSpam.]]></phrase>
   <phrase title="option.nerospam_bot_user_id" addon_id="Kuper/NeroSpam" version_id="1000071" version_string="1.0.1"><![CDATA[ID пользователя-бота]]></phrase>
-  <phrase title="option_explain.nerospam_bot_user_id" addon_id="Kuper/NeroSpam" version_id="1000071" version_string="1.0.1"><![CDATA[Пользователь, от имени которого бот отвечает в темах и выполняет действия модерации. Выберите его по имени. Если не выбран, автоответы ИИ не работают.]]></phrase>
+  <phrase title="option_explain.nerospam_bot_user_id" addon_id="Kuper/NeroSpam" version_id="1000071" version_string="1.0.1"><![CDATA[Пользователь, от имени которого бот отвечает в темах и выполняет действия модерации. Укажите числовой ID пользователя (он виден в адресе профиля, например «имя.6841» — ID 6841). Если указан 0, автоответы ИИ не работают.]]></phrase>
   <phrase title="nerospam_bot_user_placeholder" addon_id="Kuper/NeroSpam" version_id="1000101" version_string="1.0.30"><![CDATA[Начните вводить имя пользователя]]></phrase>
   <phrase title="nerospam_bot_user_explain" addon_id="Kuper/NeroSpam" version_id="1000101" version_string="1.0.30"><![CDATA[Если пользователь не выбран, автоответы ИИ и действия бота отключены.]]></phrase>
   <phrase title="option.nerospam_group_actions" addon_id="Kuper/NeroSpam" version_id="1000071" version_string="1.0.1"><![CDATA[Действия модерации по группам]]></phrase>
@@ -184,4 +184,44 @@
   <phrase title="nerospam_action_banned" addon_id="Kuper/NeroSpam" version_id="1000087" version_string="1.0.16"><![CDATA[Забанен]]></phrase>
   <phrase title="nerospam_action_rejected" addon_id="Kuper/NeroSpam" version_id="1000093" version_string="1.0.22"><![CDATA[Отклонено (не отправлено)]]></phrase>
   <phrase title="nerospam_ban_reason" addon_id="Kuper/NeroSpam" version_id="1000087" version_string="1.0.16"><![CDATA[Автоматический бан NeroSpam: {category}]]></phrase>
+  <phrase title="admin_navigation.neroSpamMonitor" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Монитор]]></phrase>
+  <phrase title="option.nerospam_processing_enabled" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Обработка AI-модерации]]></phrase>
+  <phrase title="option_explain.nerospam_processing_enabled" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Включает/отключает все проверки AI-модерации и автоответы. Если выключено — все операции будут пропущены.]]></phrase>
+  <phrase title="option.nerospam_pause_until" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Пауза обработки до]]></phrase>
+  <phrase title="option_explain.nerospam_pause_until" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Дата и время, до которого все проверки будут приостановлены. Пустое поле — пауза не активна.]]></phrase>
+  <phrase title="option.nerospam_monitor_enabled" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Мониторинг активности]]></phrase>
+  <phrase title="option_explain.nerospam_monitor_enabled" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Записывать все операции AI-модерации и автоответов в журнал активности для мониторинга.]]></phrase>
+  <phrase title="nerospam_monitor_title" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Монитор активности NeroSpam]]></phrase>
+  <phrase title="nerospam_monitor_processing" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Сейчас обрабатывается]]></phrase>
+  <phrase title="nerospam_monitor_queued" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[В очереди]]></phrase>
+  <phrase title="nerospam_monitor_today" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Операций сегодня]]></phrase>
+  <phrase title="nerospam_monitor_failed" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Ошибок сегодня]]></phrase>
+  <phrase title="nerospam_monitor_avg_time" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Среднее время (24ч)]]></phrase>
+  <phrase title="nerospam_monitor_enable" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Включить обработку]]></phrase>
+  <phrase title="nerospam_monitor_disable" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Отключить обработку]]></phrase>
+  <phrase title="nerospam_monitor_pause" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Пауза на]]></phrase>
+  <phrase title="nerospam_monitor_minutes" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[минут]]></phrase>
+  <phrase title="nerospam_monitor_resume" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Возобновить обработку]]></phrase>
+  <phrase title="nerospam_monitor_cancel_all" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Отменить все операции]]></phrase>
+  <phrase title="nerospam_monitor_pause_until" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Пауза до]]></phrase>
+  <phrase title="nerospam_processing_enabled" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Обработка включена]]></phrase>
+  <phrase title="nerospam_processing_disabled" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Обработка отключена]]></phrase>
+  <phrase title="nerospam_paused_x_minutes" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Обработка приостановлена на {minutes} мин.]]></phrase>
+  <phrase title="nerospam_resumed" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Обработка возобновлена.]]></phrase>
+  <phrase title="nerospam_cancelled_x_operations" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Отменено операций: {count}]]></phrase>
+  <phrase title="nerospam_status_queued" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[В очереди]]></phrase>
+  <phrase title="nerospam_status_processing" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Обрабатывается]]></phrase>
+  <phrase title="nerospam_status_completed" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Завершено]]></phrase>
+  <phrase title="nerospam_status_failed" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Ошибка]]></phrase>
+  <phrase title="nerospam_status_cancelled" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Отменено]]></phrase>
+  <phrase title="nerospam_activity_operation" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Операция]]></phrase>
+  <phrase title="nerospam_activity_user" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Пользователь]]></phrase>
+  <phrase title="nerospam_activity_content" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Контент]]></phrase>
+  <phrase title="nerospam_activity_status" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Статус]]></phrase>
+  <phrase title="nerospam_activity_duration" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Время]]></phrase>
+  <phrase title="nerospam_activity_tokens" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Токены]]></phrase>
+  <phrase title="nerospam_activity_model" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Модель]]></phrase>
+  <phrase title="nerospam_activity_started" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Начато]]></phrase>
+  <phrase title="nerospam_activity_error" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Ошибка]]></phrase>
+  <phrase title="nerospam_activity_empty" addon_id="Kuper/NeroSpam" version_id="1000102" version_string="1.0.31"><![CDATA[Активных операций нет.]]></phrase>
 </language>

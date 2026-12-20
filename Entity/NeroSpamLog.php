@@ -29,6 +29,11 @@ class NeroSpamLog extends Entity
             'sfs_submitted' => ['type' => self::UINT, 'default' => 0],
             'ip' => ['type' => self::BINARY, 'maxLength' => 16, 'required' => true],
             'log_date' => ['type' => self::UINT, 'required' => true],
+            'duration_ms' => ['type' => self::UINT, 'nullable' => true],
+            'tokens_in' => ['type' => self::UINT, 'nullable' => true],
+            'tokens_out' => ['type' => self::UINT, 'nullable' => true],
+            'model' => ['type' => self::STR, 'max' => 100, 'nullable' => true],
+            'session_id' => ['type' => self::STR, 'max' => 64, 'nullable' => true],
         ];
         $structure->relations = [
             'User' => [

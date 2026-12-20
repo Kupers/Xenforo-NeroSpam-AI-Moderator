@@ -183,22 +183,6 @@
 		</div>
 	</div>
 </xf:if>]]></template>
-  <template type="admin" title="nerospam_bot_user_chooser" version_id="1000101" version_string="1.0.30"><![CDATA[<xf:formrow
-	rowtype="inputLabelPair"
-	label="{$option.title}"
-	hint="{$hintHtml}"
-	explain="{$explainHtml}"
-	rowclass="{$rowClass}">
-
-	<xf:textbox
-		name="{$inputName}"
-		value="{$option.option_value}"
-		placeholder="{{ phrase('nerospam_bot_user_placeholder') }}"
-		data-xf-init="auto-complete"
-		data-complete-url="{{ link('admin:users/search/auto-complete') }}"
-		data-complete-value="user_id" />
-	<div class="formRow-explain">{{ phrase('nerospam_bot_user_explain') }}</div>
-</xf:formrow>]]></template>
   <template type="admin" title="nerospam_group_actions_option" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:formrow rowtype="inputLabelPair"
 	label="{$option.title}"
 	hint="{$hintHtml}"
@@ -408,4 +392,100 @@
 	});
 })();
 </script>]]></template>
+  <template type="admin" title="nerospam_monitor" version_id="1000102" version_string="1.0.31"><![CDATA[<xf:title>{{ phrase('nerospam_monitor_title') }}</xf:title>
+
+<div class="block">
+	<div class="block-container">
+		<div class="block-header">{{ phrase('nerospam_monitor_title') }}</div>
+		<div class="block-body">
+			<dl class="pairs pairs--justified">
+				<dt>{{ phrase('nerospam_monitor_processing') }}</dt>
+				<dd><strong>{$stats.processing}</strong></dd>
+			</dl>
+			<dl class="pairs pairs--justified">
+				<dt>{{ phrase('nerospam_monitor_queued') }}</dt>
+				<dd><strong>{$stats.queued}</strong></dd>
+			</dl>
+			<dl class="pairs pairs--justified">
+				<dt>{{ phrase('nerospam_monitor_today') }}</dt>
+				<dd><strong>{$stats.today_total}</strong></dd>
+			</dl>
+			<dl class="pairs pairs--justified">
+				<dt>{{ phrase('nerospam_monitor_failed') }}</dt>
+				<dd><strong style="color: #c00;">{$stats.today_failed}</strong></dd>
+			</dl>
+			<dl class="pairs pairs--justified">
+				<dt>{{ phrase('nerospam_monitor_avg_time') }}</dt>
+				<dd><strong>{$stats.avg_duration}ms</strong></dd>
+			</dl>
+		</div>
+		<div class="block-footer">
+			<xf:form action="{{ link('nerospam/monitor/toggle') }}" method="post" class="inline">
+				<xf:button type="submit" icon="{{ $processing_enabled ? 'off' : 'on' }}">
+					{{ $processing_enabled ? phrase('nerospam_monitor_disable') : phrase('nerospam_monitor_enable') }}
+				</xf:button>
+			</xf:form>
+			
+			<xf:if is="$pause_until">
+				<xf:form action="{{ link('nerospam/monitor/resume') }}" method="post" class="inline">
+					<xf:button type="submit" icon="play">{{ phrase('nerospam_monitor_resume') }}</xf:button>
+				</xf:form>
+				<span class="u-muted" style="margin-left: 8px;">{{ phrase('nerospam_monitor_pause_until') }}: {$pause_until}</span>
+			<xf:else />
+				<xf:form action="{{ link('nerospam/monitor/pause') }}" method="post" class="inline">
+					<xf:textbox name="minutes" size="3" value="15" />
+					<xf:button type="submit" icon="pause">{{ phrase('nerospam_monitor_pause') }}</xf:button>
+				</xf:form>
+			</xf:if>
+			
+			<xf:form action="{{ link('nerospam/monitor/cancel-all') }}" method="post" class="inline">
+				<xf:button type="submit" icon="close" overlay="true">{{ phrase('nerospam_monitor_cancel_all') }}</xf:button>
+			</xf:form>
+		</div>
+	</div>
+</div>
+
+<div class="block">
+	<div class="block-container">
+		<div class="block-header">{{ phrase('nerospam_activity_status') }}</div>
+		<div class="block-body">
+			<xf:if is="{$current_activity}">
+				<div class="structItemContainer">
+					<xf:foreach loop="{$current_activity}" value="{$activity}">
+						<div class="structItem">
+							<div class="structItem-title">
+								<strong>{$activity.operation}</strong>
+								<span class="label label--{{ $activity.status == 'processing' ? 'primary' : ($activity.status == 'completed' ? 'success' : 'danger') }}">
+									{$activity.status}
+								</span>
+							</div>
+							<div class="structItem-minor">
+								<xf:if is="{$activity.user_name}">
+									{{ phrase('nerospam_activity_user') }}: {$activity.user_name}
+								</xf:if>
+								<xf:if is="{$activity.content_type}">
+									 | {{ phrase('nerospam_activity_content') }}: {$activity.content_type}#{$activity.content_id}
+								</xf:if>
+								<xf:if is="{$activity.started_at}">
+									 | {{ phrase('nerospam_activity_started') }}: <xf:date time="{$activity.started_at}" format="H:i:s" />
+								</xf:if>
+								<xf:if is="{$activity.duration_human}">
+									 | {{ phrase('nerospam_activity_duration') }}: {$activity.duration_human}
+								</xf:if>
+								<xf:if is="{$activity.model}">
+									 | {{ phrase('nerospam_activity_model') }}: {$activity.model}
+								</xf:if>
+								<xf:if is="{$activity.error}">
+									 | {{ phrase('nerospam_activity_error') }}: <span style="color: #c00;">{$activity.error}</span>
+								</xf:if>
+							</div>
+						</div>
+					</xf:foreach>
+				</div>
+			<xf:else />
+				<p class="u-muted">{{ phrase('nerospam_activity_empty') }}</p>
+			</xf:if>
+		</div>
+	</div>
+</div>]]></template>
 </templates>

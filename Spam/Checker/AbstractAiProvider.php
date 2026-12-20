@@ -113,6 +113,21 @@ abstract class AbstractAiProvider extends AbstractProvider
             if (!empty($extraParams['forum_title'])) {
                 $context['forum_title'] = $extraParams['forum_title'];
             }
+            if (!empty($extraParams['content_type'])) {
+                $context['content_type'] = $extraParams['content_type'];
+            }
+            if (!empty($extraParams['content_id'])) {
+                $context['content_id'] = $extraParams['content_id'];
+            }
+            if (!empty($extraParams['user_id'])) {
+                $context['user_id'] = $extraParams['user_id'];
+            }
+            if (!empty($extraParams['user_name'])) {
+                $context['user_name'] = $extraParams['user_name'];
+            }
+            if (!empty($extraParams['job_type'])) {
+                $context['job_type'] = $extraParams['job_type'];
+            }
 
             return $transport->moderate($message, $context);
         } catch (\Throwable $e) {

@@ -222,4 +222,16 @@ first_reply={{ phrase('nerospam_trigger_first') }}</edit_format_params>
     <default_value>60</default_value>
     <relation group_id="neroSpam" display_order="540"/>
   </option>
+  <option option_id="nerospam_processing_enabled" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="neroSpam" display_order="550"/>
+  </option>
+  <option option_id="nerospam_pause_until" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="neroSpam" display_order="560"/>
+  </option>
+  <option option_id="nerospam_monitor_enabled" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="neroSpam" display_order="570"/>
+  </option>
 </options>

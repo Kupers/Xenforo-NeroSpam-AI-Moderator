@@ -42,8 +42,8 @@
   <phrase title="option_explain.nerospam_group_actions" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Override the default moderation action for specific user groups.]]></phrase>
   <phrase title="option.nerospam_bot_user_id" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[AI bot user ID]]></phrase>
   <phrase title="option_explain.nerospam_bot_user_id" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[The user ID of the AI bot that performs moderation actions. This user must have moderator status.]]></phrase>
-  <phrase title="nerospam_bot_user_placeholder" global_cache="1" version_id="1000101" version_string="1.0.30"><![CDATA[Start typing a username]]></phrase>
-  <phrase title="nerospam_bot_user_explain" global_cache="1" version_id="1000101" version_string="1.0.30"><![CDATA[Pick the user the bot will post as. If empty, AI auto-replies and moderation actions are disabled.]]></phrase>
+  <phrase title="nerospam_bot_user_placeholder" global_cache="1" version_id="1000101" version_string="1.0.30"><![CDATA[User ID (e.g. 6841)]]></phrase>
+  <phrase title="nerospam_bot_user_explain" global_cache="1" version_id="1000101" version_string="1.0.30"><![CDATA[Укажите числовой ID пользователя (он виден в адресе его профиля, например «username.6841» — ID 6841). Если 0 — автоответы ИИ отключены.]]></phrase>
   <phrase title="option.nerospam_sfs_submit" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[Submit spam data to StopForumSpam]]></phrase>
   <phrase title="option_explain.nerospam_sfs_submit" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[When a user is spam-cleaned, their data is submitted to StopForumSpam.]]></phrase>
   <phrase title="option.nerospam_sfs_api_key" global_cache="1" version_id="1000070" version_string="1.0.0"><![CDATA[StopForumSpam API key]]></phrase>
@@ -186,4 +186,37 @@
   <phrase title="nerospam_action_banned" global_cache="1" version_id="1000087" version_string="1.0.16"><![CDATA[Banned]]></phrase>
   <phrase title="nerospam_action_rejected" global_cache="1" version_id="1000093" version_string="1.0.22"><![CDATA[Rejected (not sent)]]></phrase>
   <phrase title="nerospam_ban_reason" global_cache="1" version_id="1000087" version_string="1.0.16"><![CDATA[Automatically banned by NeroSpam: {category}]]></phrase>
+  <phrase title="option.nerospam_processing_enabled" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Включить обработку контента]]></phrase>
+  <phrase title="option_explain.nerospam_processing_enabled" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Когда отключено, NeroSpam не обрабатывает контент, даже если основной переключатель включён.]]></phrase>
+  <phrase title="option.nerospam_pause_until" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Приостановить обработку до (Unix-время)]]></phrase>
+  <phrase title="option_explain.nerospam_pause_until" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Временно приостанавливает обработку до указанного Unix-времени. 0 — не приостановлено. Управляется со страницы мониторинга.]]></phrase>
+  <phrase title="option.nerospam_monitor_enabled" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Включить страницу мониторинга]]></phrase>
+  <phrase title="option_explain.nerospam_monitor_enabled" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Включает страницу мониторинга в панели управления.]]></phrase>
+  <phrase title="nerospam_monitor_title" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Монитор Ollama]]></phrase>
+  <phrase title="nerospam_processing_enabled" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Обработка включена.]]></phrase>
+  <phrase title="nerospam_processing_disabled" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Обработка отключена.]]></phrase>
+  <phrase title="nerospam_paused_x_minutes" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Обработка приостановлена на {minutes} мин.]]></phrase>
+  <phrase title="nerospam_resumed" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Обработка возобновлена.]]></phrase>
+  <phrase title="nerospam_cancelled_x_operations" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Отменено операций в очереди: {count}.]]></phrase>
+  <phrase title="nerospam_monitor_pause_until" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Приостановлено до]]></phrase>
+  <phrase title="nerospam_monitor_no_activity" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Нет недавней активности.]]></phrase>
+  <phrase title="nerospam_monitor_pause_minutes" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Временно приостановить обработку.]]></phrase>
+  <phrase title="nerospam_monitor_processing" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Обрабатывается сейчас]]></phrase>
+  <phrase title="nerospam_monitor_queued" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[В очереди]]></phrase>
+  <phrase title="nerospam_monitor_today" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Всего за сегодня]]></phrase>
+  <phrase title="nerospam_monitor_failed" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Ошибок сегодня]]></phrase>
+  <phrase title="nerospam_monitor_avg_time" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Средняя длительность]]></phrase>
+  <phrase title="nerospam_monitor_enable" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Включить обработку]]></phrase>
+  <phrase title="nerospam_monitor_disable" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Отключить обработку]]></phrase>
+  <phrase title="nerospam_monitor_pause" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Приостановить]]></phrase>
+  <phrase title="nerospam_monitor_resume" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Возобновить]]></phrase>
+  <phrase title="nerospam_monitor_cancel_all" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Отменить все]]></phrase>
+  <phrase title="nerospam_activity_status" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Текущая активность]]></phrase>
+  <phrase title="nerospam_activity_user" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Пользователь]]></phrase>
+  <phrase title="nerospam_activity_content" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Контент]]></phrase>
+  <phrase title="nerospam_activity_started" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Начато]]></phrase>
+  <phrase title="nerospam_activity_duration" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Длительность]]></phrase>
+  <phrase title="nerospam_activity_model" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Модель]]></phrase>
+  <phrase title="nerospam_activity_error" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Ошибка]]></phrase>
+  <phrase title="nerospam_activity_empty" global_cache="1" version_id="1000102" version_string="1.0.31"><![CDATA[Нет активных операций.]]></phrase>
 </phrases>

@@ -9,6 +9,11 @@ class PostCheck extends AbstractJob
 {
     public function run($maxRunTime)
     {
+        $monitor = new \Kuper\NeroSpam\Service\OllamaMonitor(\XF::app());
+        if (!$monitor->isProcessingEnabled()) {
+            return $this->complete();
+        }
+
         $post = \XF::em()->find('XF:Post', $this->data['post_id']);
         if (!$post || !$post->isVisible()) {
             return $this->complete();
@@ -30,7 +35,7 @@ class PostCheck extends AbstractJob
 
     public function canCancel(): bool
     {
-        return false;
+        return true;
     }
 
     public function canTriggerByChoice(): bool

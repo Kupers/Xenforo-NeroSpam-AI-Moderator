@@ -23,6 +23,11 @@ class AiResponder extends AbstractService
 
     public function getResponse(): ?string
     {
+        $monitor = new \Kuper\NeroSpam\Service\OllamaMonitor($this->app);
+        if (!$monitor->isProcessingEnabled()) {
+            return null;
+        }
+
         try {
             $transport = $this->getTransport();
             if (!$transport) {
@@ -34,15 +39,50 @@ class AiResponder extends AbstractService
                 return null;
             }
 
+            $activityId = $monitor->startActivity('ai_response', [
+                'content_type' => 'post',
+                'content_id' => $this->post->post_id,
+                'user_id' => (int) $this->post->user_id,
+                'user_name' => $this->post->User->username ?? '',
+                'job_type' => 'Kuper\\NeroSpam:AiReply',
+                'prompt' => json_encode($messages, JSON_UNESCAPED_UNICODE),
+            ]);
+
+            $startTime = microtime(true);
             $response = $transport->chat($messages, $this->modelOverride);
+            $durationMs = (int) ((microtime(true) - $startTime) * 1000);
 
             if (!$response || trim($response) === '') {
+                $monitor->completeActivity($activityId, [
+                    'success' => false,
+                    'duration_ms' => $durationMs,
+                    'model' => $this->modelOverride ?? \XF::app()->options()->nerospam_ollama_model,
+                    'error' => 'empty_response',
+                ]);
                 return null;
             }
+
+            $monitor->completeActivity($activityId, [
+                'success' => true,
+                'duration_ms' => $durationMs,
+                'model' => $this->modelOverride ?? \XF::app()->options()->nerospam_ollama_model,
+                'response' => $response,
+                'tokens_out' => (int) ceil(mb_strlen($response) / 4),
+            ]);
 
             return $response;
         } catch (\Throwable $e) {
             \XF::logException($e, false, 'NeroSpam AI Responder error: ');
+
+            if (isset($activityId) && isset($monitor)) {
+                $monitor->completeActivity($activityId, [
+                    'success' => false,
+                    'duration_ms' => isset($startTime) ? (int) ((microtime(true) - $startTime) * 1000) : null,
+                    'model' => $this->modelOverride ?? \XF::app()->options()->nerospam_ollama_model,
+                    'error' => $e->getMessage(),
+                ]);
+            }
+
             return null;
         }
     }

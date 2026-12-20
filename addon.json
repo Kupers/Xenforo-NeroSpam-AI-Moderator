@@ -1,8 +1,8 @@
 {
     "title": "NeroSpam AI Moderator",
     "description": "AI-powered content moderation with LLM backend support, per-group rules, per-thread AI auto-responses, and StopForumSpam integration.",
-    "version_id": 1000101,
-    "version_string": "1.0.30",
+    "version_id": 1000102,
+    "version_string": "1.0.31",
     "author": "Kuper",
     "dev": "Kuper",
     "dev_url": "https://github.com/Kupers/Xenforo-NeroSpam-AI-Moderator",

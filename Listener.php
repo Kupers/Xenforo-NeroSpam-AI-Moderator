@@ -70,6 +70,14 @@ class Listener
             return;
         }
 
+        $app = \XF::app();
+
+        // Check if processing is enabled
+        $monitor = new \Kuper\NeroSpam\Service\OllamaMonitor($app);
+        if (!$monitor->isProcessingEnabled()) {
+            return;
+        }
+
         $thread = $post->Thread;
         if (!$thread || !$thread->nerospam_enabled) {
             return;
@@ -80,7 +88,6 @@ class Listener
             return;
         }
 
-        $app = \XF::app();
         $db = $app->db();
 
         $botUserId = (int) $app->options()->nerospam_bot_user_id;
@@ -135,6 +142,8 @@ class Listener
             [
                 'thread_id' => $thread->thread_id,
                 'post_id' => $post->post_id,
+                'user_id' => (int) $post->user_id,
+                'user_name' => $post->User->username ?? '',
             ]
         );
     }
@@ -147,6 +156,12 @@ class Listener
 
         $app = \XF::app();
         if (!$app->options()->nerospam_enabled) {
+            return;
+        }
+
+        // Check if processing is enabled
+        $monitor = new \Kuper\NeroSpam\Service\OllamaMonitor($app);
+        if (!$monitor->isProcessingEnabled()) {
             return;
         }
 
@@ -177,6 +192,12 @@ class Listener
             return;
         }
 
+        // Check if processing is enabled
+        $monitor = new \Kuper\NeroSpam\Service\OllamaMonitor($app);
+        if (!$monitor->isProcessingEnabled()) {
+            return;
+        }
+
         if (($app->options()->nerospam_moderation_mode ?: 'pre') !== 'post') {
             return;
         }
@@ -196,6 +217,11 @@ class Listener
     {
         $app = \XF::app();
         if (!$app->options()->nerospam_enabled) {
+            return null;
+        }
+
+        $monitor = new \Kuper\NeroSpam\Service\OllamaMonitor($app);
+        if (!$monitor->isProcessingEnabled()) {
             return null;
         }
 
@@ -233,6 +259,9 @@ class Listener
                 'permalink' => $thread && $thread->thread_id
                     ? $app->router('public')->buildLink('canonical:threads', $thread)
                     : '',
+                'user_id' => (int) $post->user_id,
+                'user_name' => $user->username ?? '',
+                'job_type' => \XF::app()->options()->nerospam_moderation_mode === 'post' ? 'Kuper\\NeroSpam:PostCheck' : null,
             ]);
 
             return $checker->getFinalDecision();

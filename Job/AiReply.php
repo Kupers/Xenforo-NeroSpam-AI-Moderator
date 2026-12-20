@@ -8,6 +8,11 @@ class AiReply extends AbstractJob
 {
     public function run($maxRunTime)
     {
+        $monitor = new \Kuper\NeroSpam\Service\OllamaMonitor(\XF::app());
+        if (!$monitor->isProcessingEnabled()) {
+            return $this->complete();
+        }
+
         $em = \XF::em();
         $thread = $em->find('XF:Thread', $this->data['thread_id'], ['Forum', 'FirstPost']);
         $post = $em->find('XF:Post', $this->data['post_id']);
@@ -42,7 +47,7 @@ class AiReply extends AbstractJob
 
     public function canCancel(): bool
     {
-        return false;
+        return true;
     }
 
     public function canTriggerByChoice(): bool
